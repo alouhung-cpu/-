@@ -1,0 +1,2790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五上國語期末考複習學習島（第7～12課暨讀寫練功房）</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts：Noto Sans TC 與 Chiron GoRound TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FDF8EE',
+            deepsea: '#1E3A5F',
+            treasure: '#D97706',
+            emeraldIsland: '#0D9488',
+            coral: '#E11D48',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
+            round: ['"Chiron GoRound TC"', '"Noto Sans TC"', 'sans-serif'],
+            kai: ['"標楷體"', '"DFKai-SB"', '"BiauKai"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 全域羊皮紙航海探險風格背景與字體 */
+    body {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      background-color: #FDF8EE;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(217, 119, 6, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, #FDF8EE 0%, #F8EEDB 100%);
+      min-height: 100vh;
+      color: #1E3A5F;
+      overflow-x: hidden;
+    }
+
+    .font-round-tc {
+      font-family: 'Chiron GoRound TC', 'Noto Sans TC', sans-serif;
+    }
+
+    /* 標準國小考卷標楷體 */
+    .font-biaukai {
+      font-family: '標楷體', 'DFKai-SB', 'BiauKai', serif;
+    }
+
+    /* 柔和浮動與彈出動畫 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(217, 119, 6, 0); }
+    }
+    .animate-gold-glow {
+      animation: pulseGold 2.4s infinite;
+    }
+
+    .island-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .island-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 28px -10px rgba(30, 58, 95, 0.2);
+    }
+
+    /* 卷軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5EAD6;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7B28E;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E8660;
+    }
+
+    /* 試卷預覽雙欄（B4橫式標準段考格式） */
+    .exam-b4-columns {
+      column-count: 2;
+      column-gap: 2.2rem;
+      column-rule: 1px solid #64748b;
+    }
+    @media (max-width: 768px) {
+      .exam-b4-columns {
+        column-count: 1;
+      }
+    }
+    .exam-item-avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* 列印專用容器（平時隱藏，列印時顯示並隱藏主畫面，徹底避免多餘空白頁與截斷問題） */
+    #print-staging-container {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.printing-exam #app-wrapper,
+      body.printing-cert #app-wrapper {
+        display: none !important;
+      }
+      body.printing-exam #print-staging-container,
+      body.printing-cert #print-staging-container {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      body.printing-exam .exam-b4-columns {
+        column-count: 2 !important;
+        column-gap: 12mm !important;
+        column-rule: 1px solid #666666 !important;
+      }
+      body.printing-exam .exam-answer-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      body.printing-cert #print-staging-container {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-deepsea">
+
+  <!-- 專屬列印暫存區（確保瀏覽器多頁分頁列印與證書列印完美輸出） -->
+  <div id="print-staging-container"></div>
+
+  <!-- 主應用程式外殼 -->
+  <div id="app-wrapper">
+    <!-- ==================== 頂部航海導覽列 ==================== -->
+    <header class="sticky top-0 z-30 bg-[#1E3A5F] text-[#FDF8EE] border-b-4 border-[#D97706] shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <!-- 左側：APP 標題與學習進度儀表板 -->
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#D97706] flex items-center justify-center text-2xl shadow-md shrink-0 animate-float" aria-hidden="true">
+              🏴‍☠️
+            </div>
+            <div>
+              <h1 class="font-round-tc text-base sm:text-lg md:text-xl font-black tracking-wide text-amber-200">
+                五上國語期末考複習學習島（第7～12課暨讀寫練功房）
+              </h1>
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-xs sm:text-sm font-bold">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-100">
+                  🏝️ 通關：<strong id="stat-cleared" class="text-amber-300 font-black">0</strong> / 8 島
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-100">
+                  ⭐ 星星：<strong id="stat-stars" class="text-amber-300 font-black">0</strong> / 24
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-100">
+                  🪙 積分：<strong id="stat-coins" class="text-amber-300 font-black">0</strong>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-teal-200">
+                  🧭 <strong id="stat-rank">見習水手</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：功能導覽按鈕列 -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchMainView('map')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D9488] hover:bg-teal-600 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+              <span>🗺️ 學習島地圖</span>
+            </button>
+
+            <button onclick="openWrongChest()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#E11D48] hover:bg-rose-600 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+              <span>📦 錯題寶箱</span>
+              <span id="stat-wrong-count" class="px-2 py-0.5 rounded-full bg-white text-[#E11D48] font-black text-xs">0</span>
+            </button>
+
+            <button onclick="switchMainView('teacher')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow transition active:scale-95">
+              <span>👩‍🏫 教師出題匯出</span>
+            </button>
+
+            <button onclick="toggleSound()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-100 font-bold text-xs sm:text-sm transition active:scale-95" title="切換合成音效">
+              <span id="sound-icon">🔊</span>
+              <span id="sound-text" class="hidden sm:inline">音效開</span>
+            </button>
+
+            <button onclick="openResetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs sm:text-sm transition active:scale-95" title="重置所有探險紀錄">
+              <span>🔄</span>
+              <span class="hidden sm:inline">重置</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 主內容區 ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ==================== 視圖一：學習島探險地圖 ==================== -->
+      <section id="view-map" class="space-y-6 animate-pop">
+        <!-- 航海迎賓與整體進度條 -->
+        <div class="bg-white/95 rounded-3xl p-5 sm:p-6 border-2 border-[#D97706]/40 shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="text-xs sm:text-sm font-black text-[#0D9488]">⚓ 南一版五上國語期末考總複習艦隊（第7～12課＋讀寫練功房一、二）</p>
+            <h2 class="font-round-tc text-xl sm:text-2xl font-black text-[#1E3A5F]">
+              先研讀「📖 登島秘笈」掌握考點，再進行「⚔️ 闖關挑戰」收集金幣與徽章！
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+              每島 8 題精選測驗，答對 6 題即算通關（滿分 8 題獲 3 顆星＋專屬徽章）；答錯自動收入「📦 錯題寶箱」，重練答對即刻消滅！
+            </p>
+          </div>
+          <div class="w-full lg:w-72 shrink-0 bg-[#FDF8EE] p-3.5 rounded-2xl border border-[#D97706]/30">
+            <div class="flex justify-between text-xs font-black text-[#1E3A5F] mb-1.5">
+              <span>八大島嶼通關進度</span>
+              <span id="map-progress-text">0 / 8 島（0%）</span>
+            </div>
+            <div class="w-full h-3.5 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+              <div id="map-progress-bar" class="h-full bg-gradient-to-r from-[#0D9488] via-[#1E3A5F] to-[#D97706] transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 座主題學習島網格 -->
+        <div id="islands-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- 由 JS 動態渲染 8 座島嶼 -->
+        </div>
+
+        <!-- 最終試煉：黃金寶藏島 -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E3A5F] via-[#264B7A] to-[#0D9488] p-6 sm:p-8 shadow-xl border-4 border-[#D97706] text-[#FDF8EE] animate-gold-glow">
+          <div class="absolute -right-6 -top-6 text-9xl opacity-15 select-none pointer-events-none">🏆</div>
+          <div class="absolute right-36 bottom-1 text-7xl opacity-15 select-none pointer-events-none">💰</div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D97706] text-white text-xs font-black shadow">
+                <span>★ 最終試煉</span>
+                <span>•</span>
+                <span>全 8 單元 64 題庫隨機抽 15 題</span>
+              </div>
+              <h2 class="font-round-tc text-2xl sm:text-3xl font-black text-amber-300">
+                🏆 黃金寶藏島：期末總複習模擬考＋探險證書
+              </h2>
+              <p class="text-amber-50/95 text-sm sm:text-base leading-relaxed">
+                從第 7～12 課暨讀寫練功房一、二共 <strong>64 題題庫</strong>中隨機抽取 <strong>15 題</strong>跨單元綜合模擬考！
+                總分達 <strong>80 分以上</strong>，立即解鎖「<strong>黃金寶藏島期末探險證書</strong>」，可輸入班級與姓名即時預覽並一鍵列印！
+              </p>
+            </div>
+            <button onclick="startFinalExam()" class="w-full lg:w-auto px-7 py-4 rounded-2xl bg-[#D97706] hover:bg-amber-500 text-white font-round-tc font-black text-lg shadow-lg border-2 border-amber-200 transition transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shrink-0">
+              <span>⚔️ 登陸黃金寶藏島</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 視圖二：闖關答題介面 ==================== -->
+      <section id="view-quiz" class="hidden max-w-3xl mx-auto animate-pop">
+        <!-- 頂部狀態列 -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#1E3A5F]/20 shadow-md mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <button onclick="switchMainView('map')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] font-bold text-sm transition">
+              ← 返回地圖
+            </button>
+            <span id="quiz-mode-title" class="font-round-tc font-black text-[#1E3A5F] text-base sm:text-lg">
+              第7課・魔法建築島
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="combo-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-[#D97706] font-black text-xs sm:text-sm border border-amber-300">
+                🔥 連勝 0 題
+              </span>
+              <span id="quiz-counter" class="px-3 py-1 rounded-full bg-[#1E3A5F] text-amber-200 font-black text-xs sm:text-sm">
+                1 / 8
+              </span>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#0D9488] to-[#D97706] transition-all duration-300 rounded-full" style="width: 12%"></div>
+          </div>
+        </div>
+
+        <!-- 題目卡片 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D97706]/35 shadow-lg space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="q-category" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black bg-teal-50 text-[#0D9488] border border-teal-200">
+                【字音字形】
+              </span>
+              <span id="q-unit-tag" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-[#FDF8EE] text-[#1E3A5F] border border-amber-200">
+                第7課〈高第的魔法建築〉
+              </span>
+            </div>
+            <span id="wrong-eliminated-toast" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-black text-xs sm:text-sm border border-emerald-300 animate-bounce">
+              ✨ 成功消滅錯題！
+            </span>
+          </div>
+
+          <h3 id="q-text" class="text-xl sm:text-2xl font-bold text-[#1E3A5F] leading-relaxed">
+            題目載入中...
+          </h3>
+
+          <!-- 四個選項按鈕 -->
+          <div id="q-options" class="grid grid-cols-1 gap-3.5">
+            <!-- 動態產生 -->
+          </div>
+
+          <!-- 資深老師詳解卡片 -->
+          <div id="teacher-explanation" class="hidden rounded-2xl p-5 border-2 transition-all animate-pop">
+            <div class="flex items-start gap-3">
+              <div class="text-3xl shrink-0" aria-hidden="true">👩‍🏫</div>
+              <div class="space-y-1.5 flex-1">
+                <h4 id="exp-status-title" class="font-black text-base sm:text-lg">答對了！</h4>
+                <p class="text-sm sm:text-base font-medium leading-relaxed text-slate-700">
+                  <strong class="text-[#1E3A5F]">資深老師詳解：</strong>
+                  <span id="exp-text"></span>
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button id="btn-next-q" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-amber-200 font-black text-base shadow-md transition active:scale-95">
+                下一題 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 視圖三：結算與探險證書畫面 ==================== -->
+      <section id="view-result" class="hidden max-w-3xl mx-auto animate-pop space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#D97706]/40 shadow-xl text-center space-y-5">
+          <div id="result-emoji" class="text-6xl sm:text-7xl animate-float">🏆</div>
+          <h2 id="result-title" class="font-round-tc text-2xl sm:text-3xl font-black text-[#1E3A5F]">試煉完成！</h2>
+          <p id="result-subtitle" class="text-slate-600 font-medium text-base sm:text-lg"></p>
+
+          <div id="result-score-box" class="py-4 px-6 rounded-2xl bg-[#FDF8EE] border-2 border-[#D97706]/40 inline-block">
+            <!-- 動態填入 -->
+          </div>
+
+          <div id="result-badge-unlock" class="hidden max-w-md mx-auto p-4 rounded-2xl bg-teal-50 border-2 border-[#0D9488] text-teal-900 font-bold">
+          </div>
+
+          <!-- 期末模擬考 80 分以上：證書生成器 -->
+          <div id="certificate-generator" class="hidden max-w-lg mx-auto bg-[#FDF8EE] border-2 border-[#D97706] rounded-2xl p-5 text-left space-y-4">
+            <h3 class="font-round-tc font-black text-[#1E3A5F] text-lg flex items-center gap-2">
+              <span>🎓 恭喜達成 80 分以上！請填寫證書資料：</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="input-class" class="block text-xs font-bold text-slate-600 mb-1">班級（例如：五年3班）</label>
+                <input id="input-class" type="text" placeholder="五年3班" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 focus:border-[#D97706] focus:outline-none font-bold text-[#1E3A5F] bg-white" />
+              </div>
+              <div>
+                <label for="input-name" class="block text-xs font-bold text-slate-600 mb-1">學生姓名</label>
+                <input id="input-name" type="text" placeholder="請輸入姓名" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-amber-300 focus:border-[#D97706] focus:outline-none font-bold text-[#1E3A5F] bg-white" />
+              </div>
+            </div>
+            <button onclick="generateCertificate()" class="w-full py-3 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-black text-base shadow-md transition active:scale-95">
+              ✨ 現場生成「黃金寶藏島期末探險證書」
+            </button>
+          </div>
+
+          <!-- 生成後的精美證書預覽 -->
+          <div id="certificate-wrapper" class="hidden space-y-4">
+            <div id="certificate-print-area" class="relative mx-auto bg-[#FDF8EE] border-8 border-double border-[#D97706] rounded-2xl p-6 sm:p-10 shadow-2xl text-center overflow-hidden">
+              <div class="absolute top-3 left-3 text-2xl opacity-60">⚓</div>
+              <div class="absolute top-3 right-3 text-2xl opacity-60">🧭</div>
+              <div class="absolute bottom-3 left-3 text-2xl opacity-60">🏴‍☠️</div>
+              <div class="absolute bottom-3 right-3 text-2xl opacity-60">⛵</div>
+
+              <div class="space-y-3 relative z-10">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-200/80 text-[#1E3A5F] font-black text-xs tracking-widest">
+                  五上國語期末考複習學習島・黃金寶藏島榮譽認證
+                </div>
+                <h3 class="font-biaukai text-2xl sm:text-4xl font-black text-[#D97706] tracking-wider">
+                  🏆 黃金寶藏島期末探險證書
+                </h3>
+                <p class="text-[#1E3A5F] text-base sm:text-lg pt-2">
+                  茲證明
+                  <span id="cert-class" class="font-black text-[#0D9488] border-b-2 border-[#D97706] px-2">五年3班</span>
+                  <span id="cert-name" class="font-biaukai font-black text-2xl sm:text-3xl text-[#E11D48] border-b-2 border-[#D97706] px-3">小探險家</span>
+                  同學
+                </p>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+                  順利完成南一版五上國語「第 7～12 課暨讀寫練功房一、二」黃金寶藏島最終試煉，展現卓越的語文閱讀理解、字音字形與修辭句型實力，特頒此證，以資鼓勵！
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-3">
+                  <div class="bg-white rounded-xl p-2.5 border border-amber-300">
+                    <div class="text-xs font-bold text-slate-500">模擬考成績</div>
+                    <div id="cert-score" class="text-xl sm:text-2xl font-black text-[#E11D48]">100 分</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-amber-300">
+                    <div class="text-xs font-bold text-slate-500">探險家稱號</div>
+                    <div id="cert-rank" class="text-sm sm:text-base font-black text-[#1E3A5F] mt-1">詩情航海王</div>
+                  </div>
+                  <div class="bg-white rounded-xl p-2.5 border border-amber-300">
+                    <div class="text-xs font-bold text-slate-500">累計積分</div>
+                    <div id="cert-coins" class="text-xl sm:text-2xl font-black text-[#D97706]">150 🪙</div>
+                  </div>
+                </div>
+
+                <div class="pt-5 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 max-w-md mx-auto border-t border-amber-300">
+                  <span>認證單位：五上國語學習島艦隊</span>
+                  <span id="cert-date">2026 年 11 月 30 日</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="printCertificate()" class="px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold shadow transition active:scale-95">
+                🖨️ 一鍵列印 / 另存 PDF 證書
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-3">
+            <button id="btn-retry" onclick="retryCurrentQuiz()" class="px-6 py-3 rounded-2xl bg-[#1E3A5F] hover:bg-slate-800 text-amber-200 font-black text-base shadow-md transition active:scale-95">
+              🔄 再挑戰一次
+            </button>
+            <button onclick="switchMainView('map')" class="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] font-black text-base border border-slate-300 transition active:scale-95">
+              🗺️ 返回學習島地圖
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 視圖四：👩‍🏫 教師出題匯出工作臺 ==================== -->
+      <section id="view-teacher" class="hidden space-y-6 animate-pop">
+        <!-- 工作臺頂部標題列 -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#D97706] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-[#1E3A5F] text-amber-300 flex items-center justify-center text-2xl shrink-0">
+              👩‍🏫
+            </div>
+            <div>
+              <h2 class="font-round-tc text-xl sm:text-2xl font-black text-[#1E3A5F]">
+                教師出題匯出工作臺（五上第7～12課暨讀寫練功房）
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                自訂範圍與題型、智慧平均抽題或手動挑題，即時預覽國小標準「標楷體」考卷，支援 Word（.doc）與多頁分頁列印！
+              </p>
+            </div>
+          </div>
+          <button onclick="switchMainView('map')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#1E3A5F] font-bold text-sm border border-slate-300 transition shrink-0">
+            ← 返回學習島地圖
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左側控制面板（5 欄） -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- 1. 命題範圍與題型篩選 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-[#1E3A5F] text-base flex items-center gap-1.5">
+                  <span>1️⃣ 範圍勾選（8單元）</span>
+                  <span id="teacher-pool-badge" class="text-xs px-2 py-0.5 rounded-full bg-teal-50 text-[#0D9488] border border-teal-200">符合 64 題</span>
+                </h3>
+                <div class="flex gap-1.5">
+                  <button onclick="selectAllUnits(true)" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#1E3A5F] font-bold text-xs border border-sky-200">全選</button>
+                  <button onclick="selectAllUnits(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs">清除</button>
+                </div>
+              </div>
+
+              <div id="teacher-units-box" class="grid grid-cols-2 gap-2">
+                <!-- 由 JS 動態產生 8 個單元勾選框 -->
+              </div>
+
+              <div class="pt-2 border-t border-slate-100">
+                <label class="block font-black text-[#1E3A5F] text-sm mb-2">📌 題型篩選</label>
+                <div id="teacher-categories-box" class="flex flex-wrap gap-2">
+                  <!-- 由 JS 動態產生題型按鈕 -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. 智慧隨機抽題 / 手動逐題勾選 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-black text-[#1E3A5F] text-base">2️⃣ 抽題模式</h3>
+                <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-100 text-[#D97706]">
+                  已選 <span id="teacher-selected-count">16</span> 題
+                </span>
+              </div>
+
+              <!-- 模式切換 Tab -->
+              <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100">
+                <button id="tab-auto-pick" onclick="setPickMode('auto')" class="py-2 rounded-lg font-black text-xs sm:text-sm bg-[#1E3A5F] text-white shadow transition">
+                  🎲 智慧隨機抽題
+                </button>
+                <button id="tab-manual-pick" onclick="setPickMode('manual')" class="py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:text-[#1E3A5F] transition">
+                  ☑️ 手動逐題勾選
+                </button>
+              </div>
+
+              <!-- 智慧隨機抽題控制區（5~40題，自動平均分配各所選單元） -->
+              <div id="panel-auto-pick" class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <label for="teacher-draw-count" class="text-xs sm:text-sm font-bold text-slate-700 shrink-0">題數（5~40題）：</label>
+                  <input id="teacher-draw-count" type="number" min="5" max="40" value="16" onchange="autoDrawQuestions()" class="w-20 px-3 py-2 rounded-xl border-2 border-slate-200 font-black text-sm text-center text-[#1E3A5F] bg-[#FDF8EE] focus:border-[#D97706] focus:outline-none" />
+                  <button onclick="autoDrawQuestions()" class="flex-1 px-3.5 py-2 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-black text-xs sm:text-sm shadow transition active:scale-95">
+                    🎲 平均分配重抽
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-slate-500 font-bold">快速設定：</span>
+                  <button onclick="setQuickDrawCount(10)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">10題</button>
+                  <button onclick="setQuickDrawCount(16)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">16題</button>
+                  <button onclick="setQuickDrawCount(20)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">20題</button>
+                  <button onclick="setQuickDrawCount(25)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">25題</button>
+                  <button onclick="setQuickDrawCount(30)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">30題</button>
+                  <button onclick="setQuickDrawCount(40)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 font-bold text-[#1E3A5F]">40題</button>
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  💡 系統會依勾選的單元自動平均分配抽題，確保各課命題比例均衡！
+                </p>
+              </div>
+
+              <!-- 手動逐題勾選清單 -->
+              <div id="panel-manual-pick" class="hidden space-y-2">
+                <div class="flex justify-between items-center text-xs text-slate-500">
+                  <span>勾選或取消下方題目，右側考卷即時更新：</span>
+                  <button onclick="toggleManualSelectAll()" class="text-[#0D9488] font-bold underline">全選/全不選符合題</button>
+                </div>
+                <div id="teacher-manual-list" class="max-h-72 overflow-y-auto space-y-2 pr-1 border border-slate-200 rounded-2xl p-2.5 bg-[#FDF8EE]/60">
+                  <!-- 由 JS 動態產生題庫清單 -->
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. 考卷設定與版面選項 -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm space-y-4">
+              <h3 class="font-black text-[#1E3A5F] text-base">3️⃣ 考卷設定與解答輸出</h3>
+
+              <div>
+                <label for="exam-custom-title" class="block text-xs font-bold text-slate-600 mb-1">學校／考卷標題</label>
+                <input id="exam-custom-title" type="text" value="115學年度第一學期 五年級國語科期末複習評量卷" oninput="renderExamPreview()" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-[#D97706] focus:outline-none font-bold text-sm text-[#1E3A5F]" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">紙張格式切換</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1E3A5F] bg-sky-50/60 text-xs font-black text-[#1E3A5F]" id="lbl-layout-b4">
+                    <input type="radio" name="exam-layout" value="B4" checked onchange="updateExamLayoutUI()" class="accent-[#1E3A5F]" />
+                    <span>B4 橫式雙欄<br><span class="text-[11px] font-medium text-slate-500">（國小標準段考格式）</span></span>
+                  </label>
+                  <label class="cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700" id="lbl-layout-a4">
+                    <input type="radio" name="exam-layout" value="A4" onchange="updateExamLayoutUI()" class="accent-[#1E3A5F]" />
+                    <span>A4 直式單欄<br><span class="text-[11px] font-medium text-slate-500">（平時複習練習卷）</span></span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="exam-answer-mode" class="block text-xs font-bold text-slate-600 mb-1">答案輸出方式</label>
+                <select id="exam-answer-mode" onchange="renderExamPreview()" class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 font-bold text-sm text-[#1E3A5F] bg-[#FDF8EE] focus:border-[#D97706] focus:outline-none">
+                  <option value="full" selected>③ 題目卷＋獨立教師詳解卷（含解答表與逐題詳解）</option>
+                  <option value="key">② 考卷末頁附解答表</option>
+                  <option value="none">① 僅出學生題目卷（不含解答）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：即時預覽與匯出按鈕（7 欄） -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="bg-[#1E3A5F] rounded-2xl p-3.5 shadow-md flex flex-wrap items-center justify-between gap-2.5">
+              <span class="text-amber-200 font-black text-xs sm:text-sm px-2">
+                👁️ 即時考卷預覽（標楷體）
+              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="exportExamToWord()" class="px-3.5 py-2 rounded-xl bg-[#0D9488] hover:bg-teal-600 text-white font-black text-xs sm:text-sm shadow transition active:scale-95 flex items-center gap-1.5">
+                  <span>📄 匯出 Word 檔 (.doc)</span>
+                </button>
+                <button onclick="printExamSheet()" class="px-3.5 py-2 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow transition active:scale-95 flex items-center gap-1.5">
+                  <span>🖨️ 一鍵列印／另存 PDF</span>
+                </button>
+                <button onclick="copyExamPlainText()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 text-[#1E3A5F] font-black text-xs sm:text-sm shadow transition active:scale-95 flex items-center gap-1.5">
+                  <span>📋 複製考卷純文字</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 考卷預覽紙張 -->
+            <div class="overflow-x-auto pb-4">
+              <div id="exam-preview-sheet" class="font-biaukai bg-white text-black border-2 border-slate-300 shadow-xl rounded-xl p-6 sm:p-10 mx-auto transition-all" style="min-height: 760px;">
+                <!-- 動態渲染標準國小考卷內容 -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 彈窗一：「📖 登島秘笈」重點整理視窗 ==================== -->
+    <div id="modal-guide" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-[#FDF8EE] rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border-2 border-[#D97706] overflow-hidden animate-pop">
+        <div id="guide-header" class="p-5 sm:p-6 text-white flex items-center justify-between bg-[#1E3A5F]">
+          <div class="flex items-center gap-3">
+            <span id="guide-emoji" class="text-4xl">🏰</span>
+            <div>
+              <div id="guide-lesson-label" class="text-xs font-bold tracking-wider text-amber-200">第7課・登島秘笈</div>
+              <h3 id="guide-title" class="font-round-tc text-xl sm:text-2xl font-black">高第的魔法建築</h3>
+            </div>
+          </div>
+          <button onclick="closeModal('modal-guide')" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white font-black text-xl transition">
+            ✕
+          </button>
+        </div>
+
+        <div id="guide-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-[#1E3A5F] leading-relaxed">
+          <!-- 動態填入該課完整考點 -->
+        </div>
+
+        <div class="p-4 sm:p-5 bg-white border-t border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="closeModal('modal-guide')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            先回地圖看看
+          </button>
+          <button id="btn-guide-start-quiz" class="px-6 py-2.5 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white font-black text-base shadow-md transition active:scale-95">
+            ⚔️ 讀完秘笈，立刻開始 8 題挑戰！
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 彈窗二：「📦 錯題寶箱」視窗 ==================== -->
+    <div id="modal-wrong" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+      <div class="bg-[#FDF8EE] rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border-2 border-[#E11D48] overflow-hidden animate-pop">
+        <div class="p-5 bg-[#E11D48] text-white flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">📦</span>
+            <div>
+              <h3 class="font-round-tc text-xl font-black">錯題寶箱</h3>
+              <p class="text-xs text-rose-100">進行錯題特訓重練，答對後自動將該題從錯題寶箱移除！</p>
+            </div>
+          </div>
+          <button onclick="closeModal('modal-wrong')" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-black">✕</button>
+        </div>
+        <div id="wrong-modal-body" class="p-5 overflow-y-auto space-y-3 flex-1">
+          <!-- 動態填入 -->
+        </div>
+        <div class="p-4 bg-white border-t border-rose-200 flex justify-between items-center gap-3">
+          <button onclick="closeModal('modal-wrong')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            關閉
+          </button>
+          <button id="btn-start-wrong-quiz" onclick="startWrongQuiz()" class="px-5 py-2.5 rounded-xl bg-[#E11D48] hover:bg-rose-700 text-white font-black text-sm shadow transition active:scale-95">
+            ⚔️ 開始錯題特訓重練
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 彈窗三：重置進度確認視窗 ==================== -->
+    <div id="modal-reset" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-[#1E3A5F]/20 text-center space-y-4 animate-pop">
+        <div class="text-5xl">⚓</div>
+        <h3 class="font-round-tc text-xl font-black text-[#1E3A5F]">確定要重置探險進度嗎？</h3>
+        <p class="text-sm text-slate-600">
+          重置後，所有通關島嶼紀錄、星星數、積分、徽章與錯題寶箱紀錄都會清空，重新從「見習水手」出發！
+        </p>
+        <div class="flex justify-center gap-3 pt-2">
+          <button onclick="closeModal('modal-reset')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+            先不要
+          </button>
+          <button onclick="confirmResetProgress()" class="px-5 py-2.5 rounded-xl bg-[#E11D48] hover:bg-rose-700 text-white font-black shadow">
+            確定重置
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 輕量提示 Toast ==================== -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-[#1E3A5F] text-amber-200 border border-[#D97706] font-bold text-sm shadow-2xl">
+    </div>
+
+    <footer class="mt-12 pb-8 text-center text-xs sm:text-sm font-bold text-[#1E3A5F]/65">
+      🏴‍☠️ 五上國語期末考複習學習島（第7～12課暨讀寫練功房一、二）｜含教師出題匯出系統
+    </footer>
+  </div>
+
+  <!-- ==================== 核心邏輯與 64 題嚴格核對題庫 ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. Web Audio API 合成音效引擎（答對清脆和弦、答錯低音提示、通關號角、點擊音）
+     *************************************************************************/
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'correct') {
+          // 答對清脆和弦（C5 - E5 - G5 - C6）
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.055);
+            gain.gain.setValueAtTime(0.16, now + i * 0.055);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.055);
+            osc.stop(now + i * 0.055 + 0.3);
+          });
+        } else if (type === 'wrong') {
+          // 答錯低音提示
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(215, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'win') {
+          // 通關號角凱旋樂
+          const melody = [
+            { f: 523.25, t: 0, d: 0.13 },
+            { f: 659.25, t: 0.12, d: 0.13 },
+            { f: 783.99, t: 0.24, d: 0.13 },
+            { f: 1046.5, t: 0.36, d: 0.48 }
+          ];
+          melody.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.2, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.02);
+          });
+        } else if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(640, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (e) {
+        // 忽略瀏覽器音訊限制錯誤
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-text').textContent = soundEnabled ? '音效開' : '音效關';
+      if (soundEnabled) playSound('click');
+    }
+
+    /*************************************************************************
+     * 2. 8 大主題學習島資料庫（完整收錄第7～12課暨讀寫練功房一、二登島秘笈）
+     *************************************************************************/
+    const ISLANDS = [
+      {
+        id: 'L7',
+        shortName: '第7課〈高第的魔法建築〉',
+        lessonLabel: '第 7 課',
+        islandName: '魔法建築島',
+        lessonTitle: '高第的魔法建築',
+        emoji: '🏰',
+        genre: '記敘文本／寫景遊記',
+        badgeName: '魔法建築師徽章',
+        headerBg: 'bg-gradient-to-r from-[#1E3A5F] to-[#D97706]',
+        guide: [
+          {
+            title: '📐 作者、文體與寫作結構',
+            items: [
+              '<strong>作者與文體：</strong>嚴淑女｜記敘文本／寫景遊記，採「<strong>總—分—總</strong>」結構（總起高第建築融入自然元素、充滿奇思妙想 → 分述米拉之家、巴特羅之家、奎爾公園、聖家堂 → 結語佩服其投入與堅持）。',
+              '<strong>觀察視角：</strong>「米拉之家」與「巴特羅之家」採<strong>定點觀察</strong>（由下至上、由外而內）；「奎爾公園」與「聖家堂」採<strong>移步觀察（步移法）</strong>。'
+            ]
+          },
+          {
+            title: '🏛️ 四大代表建築特色聯想',
+            items: [
+              '<strong>米拉之家：</strong>波浪狀牆面（大海怪）、窗臺鐵欄杆（海帶）、屋頂煙囪（外星人）。',
+              '<strong>巴特羅之家：</strong>柱子、陽臺和欄杆（恐龍骨頭）、五彩磁磚屋頂（巨龍身上的鱗片）。',
+              '<strong>奎爾公園：</strong>門口兩棟<strong>薑餅屋</strong>（褐色牆面像香脆餅乾、屋頂布滿白糖霜）、<strong>彩色大蜥蜴</strong>（張牙舞爪，作者忍不住碰它冰涼的手）。',
+              '<strong>聖家堂（最足以展現建築生命力）：</strong>蓋了一百四十多年<strong>至今未完工</strong>就被列入世界遺產；灰白石柱有如「參天巨木」、葉形浮雕屋頂如置身森林、彩繪玻璃從紅橙到藍綠。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形、成語與核心句型',
+            items: [
+              '<strong>字音字形：</strong>「弧」(ㄏㄨˊ)、「磁」(ㄘˊ)、「玻」(ㄅㄛ)；多音字「爪」：<strong>爪牙（ㄓㄠˇ）</strong>／<strong>張牙舞爪（ㄓㄨㄚˇ）</strong>；易錯字形：<strong>瞪、鱗、薑、遺</strong>。',
+              '<strong>成語與句型：</strong>奇思妙想、張牙舞爪、目瞪口呆、獨樹一格（相似詞：自成一家）；「一……就……」（連貫）、「不僅……還／更……」（遞進）。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L8',
+        shortName: '第8課〈嘗嘗我的家鄉味〉',
+        lessonLabel: '第 8 課',
+        islandName: '美食饗宴島',
+        lessonTitle: '嘗嘗我的家鄉味',
+        emoji: '🍜',
+        genre: '童詩（並列／類疊）',
+        badgeName: '環球美食家徽章',
+        headerBg: 'bg-gradient-to-r from-[#D97706] to-[#E11D48]',
+        guide: [
+          {
+            title: '📐 作者、文體與寫作手法',
+            items: [
+              '<strong>作者與文體：</strong>王宗仁｜童詩（現代詩），運用<strong>類疊</strong>（每段皆以「來，讓我用家鄉味招待你」開頭）與<strong>列舉</strong>寫作手法，營造熱情好客的情懷。'
+            ]
+          },
+          {
+            title: '🌍 四段國家與美食對應',
+            items: [
+              '<strong>🇯🇵 日本（壽司）：</strong>米飯與調味料「相撲」、晶晶亮亮的鮭魚子、山葵衝進鼻子流出「一池感動的鹹水」（借喻眼淚）。',
+              '<strong>🇮🇳 印度（咖哩和麥餅）：</strong>青菜肉塊洗「香料澡」、酸奶油柔美旋律、專精「瑜伽」的麥餅（手抓料理）。',
+              '<strong>🇮🇹 義大利（披薩）：</strong>麵團呼著氣睡覺、被大手搖醒甩成圓圓扁扁、臉上一陣紅（番茄）一陣白（起司）一陣綠（羅勒葉，呼應義大利國旗）、帶著「維蘇威火山」爆發的起床氣在窯裡發火。',
+              '<strong>🇰🇷 韓國（辛奇／泡菜）：</strong>圓滾滾大白菜「呼朋引伴」在大缸玩遊戲、先和鹽巴做暖身操／拉拉筋、出出汗（鹽巴脫水軟化）、再與辣椒大蒜菜頭「一層一層疊羅漢」、蓋上蓋子「躲貓貓」（發酵）。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形、修辭與核心句型',
+            items: [
+              '<strong>字音字形：</strong>「撲」(ㄆㄨ)、「葵」(ㄎㄨㄟˊ)、「稠」(ㄔㄡˊ)、「旋」律（ㄒㄩㄢˊ，對比「旋風」ㄒㄩㄢˋ）；易錯字形：<strong>鄉、鮭、蒜、筋</strong>。',
+              '<strong>修辭與句型：</strong>擬人（全詩核心）、疊字、五感摹寫、類疊；「先……再……」（連貫複句）。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L9',
+        shortName: '第9課〈小小力量將世界照亮〉',
+        lessonLabel: '第 9 課',
+        islandName: '微光希望島',
+        lessonTitle: '小小力量將世界照亮',
+        emoji: '💡',
+        genre: '議論文本（為何型）',
+        badgeName: '世界點燈手徽章',
+        headerBg: 'bg-gradient-to-r from-[#0D9488] to-[#1E3A5F]',
+        guide: [
+          {
+            title: '📐 文體與論證結構',
+            items: [
+              '<strong>文體與結構：</strong>議論文本（為何型），標準「<strong>論點—論據①—論據②—結論</strong>」結構。',
+              '<strong>核心論點：</strong>由紀錄片《我還小，但我能改變世界》引入，說明只要願意跨出第一步，小小力量也能照亮世界。'
+            ]
+          },
+          {
+            title: '🕯️ 兩大論據（順序不可調換）',
+            items: [
+              '<strong>論據①（國內）：</strong>民國 105 年彰化<strong>南郭國小</strong>三位四年級女孩，在「認識移工」課後實地探訪，協助收集翻譯、製作小卡片並寫信向鐵路局請願，促成<strong>彰化車站</strong>成為全國首座移工友善車站（東南亞四國語言購票說明）。',
+              '<strong>論據②（國際）：</strong>加拿大六歲男孩<strong>萊恩・赫傑克</strong>得知非洲缺乏乾淨飲水，存零用錢、做雜務、替鄰居打掃四個多月存了<strong>加幣七十元（將近新臺幣二千元）</strong>，雖不夠一口井（需加幣兩千元），但經報紙報導引發全國捐款，成功在<strong>烏干達</strong>開挖水井並成立基金會。',
+              '<strong>順序用意：</strong>由近及遠、由國內生活周遭擴展至國際公民責任，層次分明，<strong>不可調換</strong>。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形、修辭與句型',
+            items: [
+              '<strong>字音字形：</strong>「藉」由（ㄐㄧㄝˋ，對比「狼藉」ㄐㄧˊ）、翻「譯」(ㄧˋ)、足「夠」(ㄍㄡˋ)；易錯字形：<strong>股、購、款、移</strong>。',
+              '<strong>修辭與句型：</strong>暗喻（「我們都是微小的火光」）、映襯、擬虛為實；「只要……也能……」、「當……便……」、「不但……還……」。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L10',
+        shortName: '第10課〈男生說，女生說〉',
+        lessonLabel: '第 10 課',
+        islandName: '友誼橋梁島',
+        lessonTitle: '男生說，女生說',
+        emoji: '✉️',
+        genre: '應用文本（書信）',
+        badgeName: '友誼和平使徽章',
+        headerBg: 'bg-gradient-to-r from-[#0D9488] to-[#D97706]',
+        guide: [
+          {
+            title: '📐 作者、文體格式與核心主旨',
+            items: [
+              '<strong>作者與文體：</strong>林良｜應用文本（書信），外公寫給孫女彤彤的回信（包含稱謂、問候語、正文、祝詞、署名）。',
+              '<strong>核心主旨：</strong>班上男女不是敵對陣營，而是「<strong>同班同學</strong>」，不需用性別區分，要彼此「<strong>坦誠相待</strong>」、光明磊落、大大方方。'
+            ]
+          },
+          {
+            title: '📖 三組實例論證',
+            items: [
+              '<strong>實例① 同學間互相幫忙（類疊「有一個同學……」）：</strong>功課不會就幫他、生病帶兩顆蘋果慰問、與家人鬧彆扭打電話規勸，只要一句「<strong>大家都是同學</strong>」就能化解。',
+              '<strong>實例② 媽媽的同窗情誼：</strong>彤彤媽媽國中時與男女同學情誼深厚，把家交給他們自己做菜聚餐。',
+              '<strong>實例③ 外公的遺憾往事：</strong>外公小學六年級時到同學剛翻修的家吃麵，幾天後因戰爭爆發四散逃亡失去音訊，藉此提醒珍惜同班情誼。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形與褒貶詞義辨析',
+            items: [
+              '<strong>字音字形：</strong>多管「閒」事(ㄒㄧㄢˊ)、鬧「彆」扭(ㄅㄧㄝˋ)、「擔」心（ㄉㄢ，對比「重擔」ㄉㄢˋ）、情「誼」(ㄧˋ)；易錯字形：<strong>罵、鍋、繫</strong>。',
+              '<strong>褒貶詞義辨析：</strong>「熱心公益」(褒) vs「多管閒事」(貶)、「直言不諱」(褒) vs「愛唱反調」(貶)、「仔細認真」(褒) vs「斤斤計較」(貶)。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L11',
+        shortName: '第11課〈耶誕禮物〉',
+        lessonLabel: '第 11 課',
+        islandName: '真愛贈禮島',
+        lessonTitle: '耶誕禮物',
+        emoji: '🎁',
+        genre: '記敘文本（小說）',
+        badgeName: '暖心送禮人徽章',
+        headerBg: 'bg-gradient-to-r from-[#E11D48] to-[#D97706]',
+        guide: [
+          {
+            title: '📐 作者、文體與情節細節',
+            items: [
+              '<strong>作者與文體：</strong>歐・亨利｜記敘文本／小說（第三人稱敘述），以「<strong>出人意料的驚奇結局</strong>」聞名。',
+              '<strong>珍貴寶物對比：</strong>黛拉身上只有「<strong>一元八角七分</strong>」，最引以為傲的長髮像「閃閃發亮的小瀑布」（足以讓<strong>埃及豔后</strong>珠寶黯然失色）；吉姆最得意的是<strong>祖傳金錶</strong>（足以讓當守衛的<strong>所羅門王</strong>嫉妒得吹鬍子瞪眼睛）。',
+              '<strong>無私交換與主旨：</strong>黛拉去蘇菲夫人假髮店以「<strong>二十元</strong>」賣掉長髮，買了「<strong>白金短錶鍊</strong>」；吉姆賣掉「<strong>金錶</strong>」，買了一組昂貴的「<strong>梳子</strong>」。主旨：愛情不是索取，而是給予；為對方著想、捨棄最愛之物的心意才是最珍貴的禮物。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形、修辭與句型',
+            items: [
+              '<strong>字音字形：</strong>祈「禱」(ㄉㄠˇ)、「恍」然大悟(ㄏㄨㄤˇ)、「炫」耀(ㄒㄩㄢˋ)、「瀑」布(ㄆㄨˋ)；易錯字形：<strong>鬍、衛、潤</strong>。',
+              '<strong>修辭與句型：</strong>明喻、誇飾（埃及豔后、所羅門王）、設問（提問與激問）、映襯；「每當……總是……」、「為了……才……」、「不是……也不是……更不是……」。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'L12',
+        shortName: '第12課〈漫遊詩情〉',
+        lessonLabel: '第 12 課',
+        islandName: '古典詩韻島',
+        lessonTitle: '漫遊詩情（鳥鳴澗／早發白帝城）',
+        emoji: '📜',
+        genre: '古典絕句',
+        badgeName: '詩情大文豪徽章',
+        headerBg: 'bg-gradient-to-r from-[#1E3A5F] to-[#E11D48]',
+        guide: [
+          {
+            title: '🌸 《鳥鳴澗》王維（五言絕句）',
+            items: [
+              '<strong>原詩與背景：</strong>「人閒桂花落，夜靜春山空。月出驚山鳥，時鳴春澗中。」作者王維（蘇軾讚其「詩中有畫，畫中有詩」），創作背景為到好友<strong>皇甫岳</strong>山林小築作客。',
+              '<strong>格律與寫作手法：</strong><strong>五言絕句</strong>，第二、四句押韻（韻腳：<strong>空、中</strong>）；運用「<strong>以動襯靜、以聲寫靜</strong>」，「空」既指山林安靜無聲，也呼應詩人內心平靜無煩事；「驚」指潔白月光驚醒山鳥。'
+            ]
+          },
+          {
+            title: '⛵ 《早發白帝城》李白（七言絕句）',
+            items: [
+              '<strong>原詩與背景：</strong>「朝辭白帝彩雲間，千里江陵一日還。兩岸猿聲啼不住，輕舟已過萬重山。」作者李白（流放夜郎行經白帝城遇赦所作）。',
+              '<strong>格律與寫作手法：</strong><strong>七言絕句</strong>，第一、二、四句押韻（韻腳：<strong>間、還、山</strong>）；運用對比（「千里」與「一日」）與數量誇飾（「萬重山」），全詩無「快」字卻展現順水行舟與歸心似箭的輕快；「<strong>輕舟</strong>」不可換成「小舟」（「輕」兼具船速快與心情輕鬆愉快雙重意涵）。'
+            ]
+          },
+          {
+            title: '✍️ 字音字形重點',
+            items: [
+              '<strong>字音字形：</strong>鳥鳴「澗」(ㄐㄧㄢˋ)、猿聲「啼」不住(ㄊㄧˊ)、遇「赦」(ㄕㄜˋ)、滋「潤」(ㄖㄨㄣˋ)；易錯字形：<strong>辭、歸、鳴</strong>。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'RW1',
+        shortName: '讀寫練功房一〈故事三則〉',
+        lessonLabel: '讀寫練功房一',
+        islandName: '寓言智慧島',
+        lessonTitle: '故事三則（折箭／孩子與青蛙／竹篩撈水）',
+        emoji: '📖',
+        genre: '寓言故事',
+        badgeName: '寓言智多星徽章',
+        headerBg: 'bg-gradient-to-r from-[#1E3A5F] to-[#0D9488]',
+        guide: [
+          {
+            title: '🏹 〈折箭〉（改寫自《資治通鑑》）',
+            items: [
+              '<strong>故事與主旨：</strong>吐谷渾國王<strong>阿柴</strong>讓兒子們先折一枝箭（易折），再折一捆十枝箭（難斷），藉親身體驗傳達「<strong>兄弟同心，其利斷金（團結一心，其利斷金）</strong>」的道理。'
+            ]
+          },
+          {
+            title: '🐸 〈孩子與青蛙〉（改寫自《伊索寓言》）',
+            items: [
+              '<strong>故事與主旨：</strong>孩子在池邊丟石頭比水花大小，青蛙站在荷葉上大喊「<strong>對你們來說是玩耍，對我們來說是要命的事啊</strong>」，主旨為不應把快樂建築在別人的痛苦上，與人相處應有更多<strong>同理心</strong>。'
+            ]
+          },
+          {
+            title: '🧺 〈竹篩撈水〉（改寫自《印度寓言》）',
+            items: [
+              '<strong>故事與主旨：</strong>男孩嫌印度教經典難懂，爺爺要他用裝木炭的<strong>竹篩</strong>打水，雖然水漏光看似徒勞無功，卻洗淨了竹篩上的髒汙，主旨為「<strong>沒有好結果不等於失敗，凡事盡心盡力，過程中自會有所收穫與成長</strong>」。'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'RW2',
+        shortName: '讀寫練功房二〈極地逐光〉',
+        lessonLabel: '讀寫練功房二',
+        islandName: '極光雪原島',
+        lessonTitle: '極地逐光',
+        emoji: '🌌',
+        genre: '寫景遊記',
+        badgeName: '極光追尋者徽章',
+        headerBg: 'bg-gradient-to-r from-[#0D9488] via-[#1E3A5F] to-[#D97706]',
+        guide: [
+          {
+            title: '🧭 路線與情節重點（作者：陳郁如）',
+            items: [
+              '<strong>追光路線：</strong>三月驅車前往加拿大西北方的「<strong>黃刀鎮</strong>」（一年約有 250 天可看極光），因超級暴風雪預報先停留在南部的「<strong>卡加利</strong>」兩天（距卡加利兩小時車程仍遇上超級暴風雪，越野車宛如海中的衝浪板）。',
+              '<strong>圓滿句點：</strong>天氣回穩抵達黃刀鎮後連續四晚賞極光，最後一夜在<strong>結冰的湖面上滑行</strong>賞極光。'
+            ]
+          },
+          {
+            title: '✨ 多感官摹寫與動態譬喻',
+            items: [
+              '<strong>暴風雪（多感官描寫）：</strong>聽覺（呼嘯撕裂聲像萬把無形尖刀）、視覺（積雪吹成蛇行浪紋）。',
+              '<strong>極光（動態譬喻與豐富色彩詞彙）：</strong>綠色的緞帶舞蹈、像布簾、像貓、像心，以及亮綠、清綠、黃綠、朦朧綠、霧狀綠到淺紅、淡紫、醬紫色。'
+            ]
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 3. 完整 64 題精選題庫（8 單元 × 每單元 8 題，ans 0~3 與 explanation 嚴格核對）
+     *    題型分類：'字音字形' | '成語詞義' | '課文深究' | '修辭句型'
+     *************************************************************************/
+    const QUESTION_BANK = [
+      // ==================== 第 7 課〈高第的魔法建築〉（8題） ====================
+      {
+        id: 'L7-1', unit: 'L7', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.「弧」線：ㄍㄨ', 'B.「磁」磚：ㄗˊ', 'C.彩繪「玻」璃：ㄅㄛ', 'D.張牙舞「爪」：ㄓㄠˇ'],
+        ans: 2,
+        explanation: '正確答案為 C。「弧」讀作ㄏㄨˊ；「磁」讀作ㄘˊ；多音字「爪」在「爪牙」讀ㄓㄠˇ，在「張牙舞爪」讀ㄓㄨㄚˇ。只有 C 選項「玻」讀作ㄅㄛ完全正確。'
+      },
+      {
+        id: 'L7-2', unit: 'L7', category: '字音字形',
+        q: '下列各組語詞的用字，哪一個「完全正確」？',
+        options: ['A.目登口呆／薑餅屋', 'B.世界遺產／巨龍麟片', 'C.目瞪口呆／五彩磁磚', 'D.巴特羅之家／張牙舞瓜'],
+        ans: 2,
+        explanation: '正確答案為 C。A 應為「瞪」；B 應為「鱗」片（魚部）；D 應為張牙舞「爪」。C 的「瞪」與「磁」皆完全正確。'
+      },
+      {
+        id: 'L7-3', unit: 'L7', category: '成語詞義',
+        q: '課文中形容高第的建築作品自成一家、擁有獨特品味與風格，與「獨樹一格」意思最相近的詞語是哪一個？',
+        options: ['A.千篇一律', 'B.自成一家', 'C.目瞪口呆', 'D.張牙舞爪'],
+        ans: 1,
+        explanation: '正確答案為 B。「獨樹一格」比喻單獨樹立起一種風格，其相似詞為「自成一家」，相反詞為「千篇一律」。'
+      },
+      {
+        id: 'L7-4', unit: 'L7', category: '課文深究',
+        q: '關於第七課〈高第的魔法建築〉的文體、結構與觀察方式，下列敘述何者「錯誤」？',
+        options: ['A.作者是嚴淑女，文體為寫景遊記，採「總—分—總」結構', 'B.描寫「米拉之家」時採用定點觀察，視線由下至上', 'C.描寫「奎爾公園」與「聖家堂」時採用移步觀察', 'D.「聖家堂」已經全部完工後，才被列入世界遺產'],
+        ans: 3,
+        explanation: '正確答案為 D。聖家堂蓋了一百四十多年，「至今未完工」就已被列入世界遺產，成為舉世聞名的偉大建築。'
+      },
+      {
+        id: 'L7-5', unit: 'L7', category: '課文深究',
+        q: '作者在參觀高第建築時發揮豐富的想像力，下列建築部位與聯想事物的配對，哪一組「正確」？',
+        options: ['A.米拉之家的波浪狀牆面 → 外星人', 'B.巴特羅之家的柱子、陽臺和欄杆 → 恐龍骨頭', 'C.奎爾公園門口的兩棟房子 → 海底大海怪', 'D.聖家堂的灰白石柱 → 五彩巨龍鱗片'],
+        ans: 1,
+        explanation: '正確答案為 B。米拉之家波浪牆面像大海怪、煙囪像外星人；奎爾公園門口是薑餅屋；聖家堂灰白石柱如參天巨木；巴特羅之家的柱子、陽臺和欄杆讓人聯想到恐龍骨頭。'
+      },
+      {
+        id: 'L7-6', unit: 'L7', category: '課文深究',
+        q: '作者認為哪一件作品「最足以展現高第建築生命力」，讓人以為來到森林中，且陽光穿透彩繪玻璃形成奇幻光影？',
+        options: ['A.米拉之家', 'B.巴特羅之家', 'C.奎爾公園', 'D.聖家堂'],
+        ans: 3,
+        explanation: '正確答案為 D。課文中明確指出，作者認為最足以展現高第建築生命力的作品是「聖家堂」。'
+      },
+      {
+        id: 'L7-7', unit: 'L7', category: '修辭句型',
+        q: '「那用五彩磁磚拼貼的屋頂，如同巨龍身上的鱗片，在陽光照耀下閃閃發亮。」這句話運用了哪種修辭法？',
+        options: ['A.譬喻（明喻）', 'B.誇飾', 'C.設問', 'D.頂真'],
+        ans: 0,
+        explanation: '正確答案為 A。句中使用喻詞「如同」，將五彩磁磚屋頂比喻成巨龍身上的鱗片，屬於「譬喻（明喻）」。'
+      },
+      {
+        id: 'L7-8', unit: 'L7', category: '修辭句型',
+        q: '「親自參觀高第的建築，讓我□□愛上他的奇思妙想，□佩服他對作品的投入與堅持。」最適合填入哪組關聯詞？',
+        options: ['A.一……就', 'B.不僅……更', 'C.雖然……但是', 'D.不是……而是'],
+        ans: 1,
+        explanation: '正確答案為 B。「不僅……更……」為遞進複句，後句「佩服投入與堅持」比前句「愛上奇思妙想」語意更進一層。'
+      },
+
+      // ==================== 第 8 課〈嘗嘗我的家鄉味〉（8題） ====================
+      {
+        id: 'L8-1', unit: 'L8', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.相「撲」：ㄆㄨˇ', 'B.山「葵」：ㄍㄨㄟˊ', 'C.濃濃「稠」稠：ㄔㄡˊ', 'D.「旋」律：ㄒㄩㄢˋ'],
+        ans: 2,
+        explanation: '正確答案為 C。「撲」讀作ㄆㄨ；「葵」讀作ㄎㄨㄟˊ；「旋」律讀作ㄒㄩㄢˊ（「旋風」才讀ㄒㄩㄢˋ）。只有 C「稠」讀作ㄔㄡˊ正確。'
+      },
+      {
+        id: 'L8-2', unit: 'L8', category: '字音字形',
+        q: '「圓滾滾的大白菜先和鹽巴做暖身操、拉拉筋，再與辣椒、大□□和菜頭一層一層疊羅漢。」缺空處應填入哪個字？',
+        options: ['A.算', 'B.蒜', 'C.篡', 'D.纂'],
+        ans: 1,
+        explanation: '正確答案為 B。「大蒜」為植物鱗莖，部首為「艸」，故選「蒜」。'
+      },
+      {
+        id: 'L8-3', unit: 'L8', category: '成語詞義',
+        q: '「圓滾滾的大白菜／呼朋引伴 在大缸裡玩遊戲。」句中「呼朋引伴」的意思是什麼？',
+        options: ['A.一個人孤單的躲在角落', 'B.呼喚朋友，招引同伴聚集在一起', 'C.與朋友發生激烈的爭吵', 'D.因為害怕而四處逃跑'],
+        ans: 1,
+        explanation: '正確答案為 B。「呼朋引伴」指呼喚朋友、招引同伴，詩中用來擬人化形容許多大白菜一起放進大缸醃漬。'
+      },
+      {
+        id: 'L8-4', unit: 'L8', category: '課文深究',
+        q: '關於第八課〈嘗嘗我的家鄉味〉的文體與寫作手法，下列敘述何者「正確」？',
+        options: ['A.作者是王宗仁，文體為童詩，運用類疊與列舉手法介紹四國美食', 'B.全詩每一段都以「再見了，親愛的朋友」作為開頭', 'C.詩中介紹的美食依序是臺灣牛肉麵、日本拉麵、韓國烤肉、美國漢堡', 'D.本課是一篇說明各國烹飪歷史的議論文'],
+        ans: 0,
+        explanation: '正確答案為 A。本課由王宗仁創作，為童詩，四段皆以「來，讓我用家鄉味招待你」開頭（類疊），依序介紹日本壽司、印度咖哩和麥餅、義大利披薩、韓國辛奇。'
+      },
+      {
+        id: 'L8-5', unit: 'L8', category: '課文深究',
+        q: '詩中描寫日本壽司「有時山葵還會跟著衝進鼻子裡／讓眼底流出一池感動的鹹水」，這句話的實際意思是什麼？',
+        options: ['A.吃到家鄉味太感動而放聲大哭', 'B.山葵又嗆又辣，刺激鼻腔與淚腺讓人流下眼淚', 'C.壽司裡加了太多海水所以非常鹹', 'D.廚師不小心把鹽水灑在客人臉上'],
+        ans: 1,
+        explanation: '正確答案為 B。山葵（哇沙米）味道強烈嗆辣，一吃進嘴裡直衝鼻腔嗆得眼眶流淚，詩人幽默地借喻為「一池感動的鹹水」。'
+      },
+      {
+        id: 'L8-6', unit: 'L8', category: '課文深究',
+        q: '詩中「臉上一陣紅、一陣白、一陣綠／帶著維蘇威火山爆發的起床氣／在窯裡劈里啪啦的發火」是在描寫哪一道美食的製作過程？',
+        options: ['A.韓國辛奇（泡菜）', 'B.印度咖哩和麥餅', 'C.義大利披薩', 'D.日本握壽司'],
+        ans: 2,
+        explanation: '正確答案為 C。紅色番茄、白色起司、綠色羅勒葉呼應義大利國旗三色，進窯烘烤則聯想成義大利著名的「維蘇威火山」爆發。'
+      },
+      {
+        id: 'L8-7', unit: 'L8', category: '修辭句型',
+        q: '「軟軟的麵團們正呼著氣睡得香甜／突然一雙大手，硬是把他們搖醒」，這兩句詩運用了哪一種修辭法？',
+        options: ['A.擬人', 'B.設問', 'C.對偶', 'D.排比'],
+        ans: 0,
+        explanation: '正確答案為 A。將發酵中的「麵團」賦予人類「呼著氣睡覺」、「被搖醒」的動作與神態，屬於擬人修辭。'
+      },
+      {
+        id: 'L8-8', unit: 'L8', category: '修辭句型',
+        q: '「醃泡菜時，□要替大白菜抹上鹽巴脫水，□與辣椒、大蒜和菜頭混合均勻。」最適合填入哪組關聯詞？',
+        options: ['A.先……再', 'B.雖然……但是', 'C.因為……所以', 'D.如果……那麼'],
+        ans: 0,
+        explanation: '正確答案為 A。「先……再……」為連貫複句，清楚表達料理步驟的先後順序。'
+      },
+
+      // ==================== 第 9 課〈小小力量將世界照亮〉（8題） ====================
+      {
+        id: 'L9-1', unit: 'L9', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.「藉」由：ㄐㄧˊ', 'B.杯盤狼「藉」：ㄐㄧㄝˋ', 'C.翻「譯」：ㄧˋ', 'D.足「夠」：ㄍㄡ'],
+        ans: 2,
+        explanation: '正確答案為 C。「藉」在「藉由」讀ㄐㄧㄝˋ，在「狼藉」讀ㄐㄧˊ；「夠」讀ㄍㄡˋ。只有 C「譯」讀作ㄧˋ完全正確。'
+      },
+      {
+        id: 'L9-2', unit: 'L9', category: '成語詞義',
+        q: '「小萊恩不但把想法□□□□，更堅持存錢做雜務，最終實現了在非洲挖水井的夢想。」缺空處應填入哪個成語？',
+        options: ['A.付諸實行', 'B.裹足不前', 'C.自成一家', 'D.呼朋引伴'],
+        ans: 0,
+        explanation: '正確答案為 A。「付諸實行」指將想法、計畫用具體行動實現，相反詞為「裹足不前」。'
+      },
+      {
+        id: 'L9-3', unit: 'L9', category: '課文深究',
+        q: '第九課〈小小力量將世界照亮〉屬於哪一種文本類型？其文章架構為何？',
+        options: ['A.議論文本（為何型）：論點—論據①—論據②—結論', 'B.應用文本（書信）：稱謂—正文—祝詞—署名', 'C.記敘文本（小說）：起因—經過—高潮—結局', 'D.古典詩歌（絕句）：起—承—轉—合'],
+        ans: 0,
+        explanation: '正確答案為 A。本課為議論文本（為何型），開頭由紀錄片《我還小，但我能改變世界》引入論點，接著舉出兩個正面論據，最後做出結論。'
+      },
+      {
+        id: 'L9-4', unit: 'L9', category: '課文深究',
+        q: '民國 105 年彰化南郭國小三位四年級女孩，做了什麼實際行動促成「彰化車站」成為全國首座移工友善車站？',
+        options: ['A.每天放學後到車站替移工免費買火車票', 'B.收集各國翻譯、製作小卡片並寫信向鐵路局請願', 'C.捐出零用錢在車站建造新的售票大廳', 'D.拍了一部紀錄片請外國總統幫忙'],
+        ans: 1,
+        explanation: '正確答案為 B。女孩們在「認識移工」課後實地探訪，發現移工購票語言不通，於是收集翻譯、製作小卡片並寫信向鐵路局請願，促成提供東南亞四國語言購票說明。'
+      },
+      {
+        id: 'L9-5', unit: 'L9', category: '課文深究',
+        q: '加拿大六歲男孩萊恩・赫傑克存了加幣七十元（將近新臺幣二千元），仍不足挖井所需的加幣兩千元，最後是如何成功的？',
+        options: ['A.他的故事登上報紙後，全國大人小孩感動響應捐款，在烏干達挖了新水井並成立基金會', 'B.他放棄在非洲挖井，改把錢拿去買玩具', 'C.他向銀行貸款並用二十年分期償還', 'D.他自己一個人飛去烏干達徒手挖出泉水'],
+        ans: 0,
+        explanation: '正確答案為 A。萊恩的故事登上報紙後引起全國關注，大眾紛紛捐款支持，不僅成功在烏干達開挖全新水井，還創立了「萊恩之井基金會」。'
+      },
+      {
+        id: 'L9-6', unit: 'L9', category: '課文深究',
+        q: '課文中「南郭國小女孩」與「加拿大男孩萊恩」兩個論據的順序「能不能調換」？為什麼？',
+        options: ['A.可以調換，因為兩個故事都發生在同一年', 'B.不可以調換，因為由近及遠，從國內生活周遭擴展至國際公民責任，層次分明', 'C.可以調換，先寫外國故事更能吸引讀者', 'D.不可以調換，因為要依照主角年齡由大到小排列'],
+        ans: 1,
+        explanation: '正確答案為 B。作者安排從身邊的「生活周遭（國內移工議題）」開始，再擴展至「國際社會（非洲水源問題）」，展現善盡全球公民責任的層次，不可對調。'
+      },
+      {
+        id: 'L9-7', unit: 'L9', category: '修辭句型',
+        q: '「在漆黑的夜裡，即使再小的火光，也能帶來希望。我們都是微小的火光……」這兩句同時運用了哪兩種修辭？',
+        options: ['A.映襯（「漆黑的夜」與「火光」）與暗喻（「我們都是微小的火光」）', 'B.誇飾與對偶', 'C.頂真與設問', 'D.排比與借代'],
+        ans: 0,
+        explanation: '正確答案為 A。「漆黑的夜」與「火光」形成強烈對比的「映襯」；用「是」將「我們」比喻成「微小的火光」則為「暗喻」。'
+      },
+      {
+        id: 'L9-8', unit: 'L9', category: '修辭句型',
+        q: '「□□我們願意跨出第一步，這世界□能被你照亮。」最適合填入哪組關聯詞？',
+        options: ['A.只要……也', 'B.雖然……但是', 'C.不是……而是', 'D.與其……不如'],
+        ans: 0,
+        explanation: '正確答案為 A。「只要……也（便）能……」為條件複句，說明只要滿足願意跨出第一步的條件，就能照亮世界。'
+      },
+
+      // ==================== 第 10 課〈男生說，女生說〉（8題） ====================
+      {
+        id: 'L10-1', unit: 'L10', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.多管「閒」事：ㄐㄧㄢ', 'B.鬧「彆」扭：ㄅㄧㄝˋ', 'C.「擔」心：ㄉㄢˋ', 'D.同窗情「誼」：ㄧˊ'],
+        ans: 1,
+        explanation: '正確答案為 B。多管「閒」事讀ㄒㄧㄢˊ；「擔」心讀ㄉㄢ（「重擔」才讀ㄉㄢˋ）；情「誼」讀ㄧˋ。只有 B 鬧「彆」扭讀作ㄅㄧㄝˋ正確。'
+      },
+      {
+        id: 'L10-2', unit: 'L10', category: '成語詞義',
+        q: '下列哪一組「褒義詞」與「貶義詞」的對照完全正確？',
+        options: ['A.熱心公益（褒義）↔ 多管閒事（貶義）', 'B.愛唱反調（褒義）↔ 直言不諱（貶義）', 'C.斤斤計較（褒義）↔ 仔細認真（貶義）', 'D.偷偷摸摸（褒義）↔ 光明磊落（貶義）'],
+        ans: 0,
+        explanation: '正確答案為 A。「熱心公益」、「直言不諱」、「仔細認真」、「光明磊落」皆為讚美人的褒義詞；「多管閒事」、「愛唱反調」、「斤斤計較」、「偷偷摸摸」則為貶義詞。'
+      },
+      {
+        id: 'L10-3', unit: 'L10', category: '課文深究',
+        q: '第十課〈男生說，女生說〉（作者：林良）屬於哪一種應用文本？一封完整的書信通常包含哪五個基本要素？',
+        options: ['A.書信：稱謂、問候語、正文、祝詞、署名', 'B.日記：天氣、日期、心情、事件、檢討', 'C.啟事：主旨、時間、地點、對象、主辦單位', 'D.便條：稱謂、金額、簽章、日期、地址'],
+        ans: 0,
+        explanation: '正確答案為 A。本課是作家林良寫給孫女彤彤的回信，書信格式包含「稱謂、問候語、正文、祝詞、署名」。'
+      },
+      {
+        id: 'L10-4', unit: 'L10', category: '課文深究',
+        q: '外公在信中指出，班上的男生和女生並不是敵對的陣營，而是什麼關係？應該用什麼態度相處？',
+        options: ['A.「同班同學」的關係，不需用性別區分，要彼此坦誠相待、光明磊落、大大方方', 'B.「競爭對手」的關係，凡事都要分出勝負', 'C.「陌生人」的關係，男生和女生不要互相說話', 'D.「長輩與晚輩」的關係，女生要聽男生的話'],
+        ans: 0,
+        explanation: '正確答案為 A。外公在信中強調男女生都是「同班同學」，不需用性別區分彼此，要光明磊落、大大方方、以坦誠的態度互相對待。'
+      },
+      {
+        id: 'L10-5', unit: 'L10', category: '課文深究',
+        q: '信中提到同學之間難免發生爭執，但只要有人勸說哪一句話，就能立刻化解衝突？',
+        options: ['A.「我們去向老師告狀！」', 'B.「大家都是同學！」', 'C.「男生女生本來就不同！」', 'D.「以後再也不要聯絡了！」'],
+        ans: 1,
+        explanation: '正確答案為 B。課文寫道：「大家都講點義氣，不記仇，肯認錯，不管發生了什麼爭執，只要有人勸，說一句『大家都是同學』，立刻就能化解。」'
+      },
+      {
+        id: 'L10-6', unit: 'L10', category: '課文深究',
+        q: '外公分享自己小學六年級時到同學剛翻修的家吃麵，幾天後卻因戰爭爆發四散逃亡、從此失去音訊的往事，目的是什麼？',
+        options: ['A.告訴彤彤那碗麵的做法很特別', 'B.提醒彤彤珍惜現在與同班同學相處的緣分，不要失去後才覺得心痛惋惜', 'C.說明戰爭時期大家都喜歡搬家', 'D.證明自己小時候最喜歡到別人家玩'],
+        ans: 1,
+        explanation: '正確答案為 B。外公藉由與小學同學因戰爭失聯至今仍覺心痛的經驗，提醒孫女珍惜眼前和同學相處的機會，不要失去了才惋惜。'
+      },
+      {
+        id: 'L10-7', unit: 'L10', category: '修辭句型',
+        q: '「有一個同學功課不會，大家就去幫他……有一個同學生病，大家都擔心他……有一個同學跟家人鬧彆扭，大家就會悄悄打電話去關心他……」運用了哪種修辭？',
+        options: ['A.類疊', 'B.誇飾', 'C.借代', 'D.設問'],
+        ans: 0,
+        explanation: '正確答案為 A。作者連續以三個「有一個同學……」開頭，屬於「類疊」修辭，使文章具節奏感並強調同學間良性的互助互動。'
+      },
+      {
+        id: 'L10-8', unit: 'L10', category: '修辭句型',
+        q: '「□□有同學才真正知道他哪裡不會，□能及時伸出援手。」最適合填入哪組關聯詞？',
+        options: ['A.只有……才', 'B.雖然……但是', 'C.不是……就是', 'D.一會兒……一會兒'],
+        ans: 0,
+        explanation: '正確答案為 A。「只有……才……」提出必要條件再推論結果，屬於條件複句。'
+      },
+
+      // ==================== 第 11 課〈耶誕禮物〉（8題） ====================
+      {
+        id: 'L11-1', unit: 'L11', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.祈「禱」：ㄕㄡˋ', 'B.「恍」然大悟：ㄍㄨㄤˇ', 'C.「炫」耀：ㄒㄩㄢˋ', 'D.小「瀑」布：ㄅㄠˋ'],
+        ans: 2,
+        explanation: '正確答案為 C。祈「禱」讀作ㄉㄠˇ；「恍」然大悟讀作ㄏㄨㄤˇ；小「瀑」布讀作ㄆㄨˋ。只有 C「炫」耀讀作ㄒㄩㄢˋ完全正確。'
+      },
+      {
+        id: 'L11-2', unit: 'L11', category: '成語詞義',
+        q: '「吉姆好像□□□□一般，緊緊抱住黛拉，明白她賣掉長髮是為了替自己買耶誕禮物。」缺空處應填入哪個成語？',
+        options: ['A.恍然大悟', 'B.百思不解', 'C.黯然失色', 'D.吹鬍子瞪眼睛'],
+        ans: 0,
+        explanation: '正確答案為 A。「恍然大悟」形容忽然完全明白，相反詞為「百思不解」。'
+      },
+      {
+        id: 'L11-3', unit: 'L11', category: '課文深究',
+        q: '第十一課〈耶誕禮物〉改寫自美國短篇小說大師歐・亨利的作品，這篇小說在敘事與情節設計上最鮮明的特色是什麼？',
+        options: ['A.採用第三人稱敘述，並具備「出人意料的驚奇結局」', 'B.採用第一人稱書信體，記錄作者的旅行見聞', 'C.是一篇介紹各國耶誕節習俗的說明文', 'D.全篇以五言絕句的格律寫成'],
+        ans: 0,
+        explanation: '正確答案為 A。本文以第三人稱客觀敘述，最後揭露夫妻倆各自賣掉最珍貴之物為對方買禮物，營造「出人意料的驚奇結局」。'
+      },
+      {
+        id: 'L11-4', unit: 'L11', category: '課文深究',
+        q: '關於黛拉與吉姆準備耶誕禮物的經過，下列細節敘述何者「正確」？',
+        options: ['A.黛拉原本有一百元，賣掉金錶後買了白金短錶鍊', 'B.黛拉身上只有一元八角七分，以二十元賣掉長髮買了白金短錶鍊；吉姆賣掉祖傳金錶買了一組梳子', 'C.吉姆看到黛拉剪短頭髮後非常生氣，決定把梳子拿去退貨', 'D.黛拉與吉姆事先商量好要買什麼禮物，所以收到時一點也不驚訝'],
+        ans: 1,
+        explanation: '正確答案為 B。黛拉身上只有一元八角七分，在蘇菲夫人假髮店以二十元賣掉長髮買白金短錶鍊；吉姆則賣掉祖傳金錶買了一組昂貴的梳子。'
+      },
+      {
+        id: 'L11-5', unit: 'L11', category: '課文深究',
+        q: '吉姆一進門看到剪短頭髮的黛拉時，眼睛睜得很大、一句話也不說，還再三確認「你已經把頭髮剪掉了？」，真正的原因是什麼？',
+        options: ['A.他嫌棄黛拉短髮很難看而感到憤怒', 'B.他剛賣掉金錶買了一組梳子要送黛拉，一時驚訝不敢相信', 'C.他忘記今天是耶誕節', 'D.他覺得黛拉賣頭髮的價錢太便宜'],
+        ans: 1,
+        explanation: '正確答案為 B。吉姆剛買了一組昂貴的梳子要送給長髮的黛拉，看到她剪短頭髮一時驚愕難以置信，並非生氣。'
+      },
+      {
+        id: 'L11-6', unit: 'L11', category: '課文深究',
+        q: '這篇小說透過「錶鍊沒了金錶可配、梳子沒了長髮可梳」的結局，最想傳達什麼深層主旨？',
+        options: ['A.買禮物前一定要先問清楚對方的需求，才不會浪費錢', 'B.愛情不是索取，而是給予；願意為對方著想、捨棄最愛之物的心意才是最珍貴的禮物', 'C.沒有實用的禮物就沒有任何價值', 'D.貧窮的夫妻不應該過耶誕節'],
+        ans: 1,
+        explanation: '正確答案為 B。禮物當下雖暫時用不上，卻讓彼此看見對方無私付出、捨棄最愛之物的深厚關愛，這份心意才是最棒的耶誕禮物。'
+      },
+      {
+        id: 'L11-7', unit: 'L11', category: '修辭句型',
+        q: '「如果埃及豔后住在他們家對面，黛拉一定會不時把她的長頭髮垂掛在窗口外，向埃及豔后炫耀，讓豔后的珍奇珠寶都黯然失色。」運用了哪種修辭？',
+        options: ['A.誇飾', 'B.對偶', 'C.頂真', 'D.借代'],
+        ans: 0,
+        explanation: '正確答案為 A。刻意誇大黛拉長髮的美麗連傳說中擁有無數珍寶的埃及豔后都會自嘆不如，屬於「誇飾」修辭。'
+      },
+      {
+        id: 'L11-8', unit: 'L11', category: '修辭句型',
+        q: '「我□□難過，□□生氣，□□□因為你把頭髮剪短而不愛你了。」最適合填入哪組關聯詞？',
+        options: ['A.不是……也不是……更不是', 'B.不僅……而且……甚至', 'C.雖然……但是……然而', 'D.只要……就……立刻'],
+        ans: 0,
+        explanation: '正確答案為 A。「不是……也不是……更不是……」為遞進複句，層層否定誤解並安撫對方。'
+      },
+
+      // ==================== 第 12 課〈漫遊詩情〉（8題） ====================
+      {
+        id: 'L12-1', unit: 'L12', category: '字音字形',
+        q: '下列「」中的字，哪一個讀音完全正確？',
+        options: ['A.鳥鳴「澗」：ㄌㄧㄢˊ', 'B.猿聲「啼」不住：ㄉㄧˋ', 'C.遇「赦」：ㄕㄜˋ', 'D.滋「潤」：ㄌㄨㄣˋ'],
+        ans: 2,
+        explanation: '正確答案為 C。「澗」讀作ㄐㄧㄢˋ；「啼」讀作ㄊㄧˊ；「潤」讀作ㄖㄨㄣˋ。只有 C 遇「赦」讀作ㄕㄜˋ正確。'
+      },
+      {
+        id: 'L12-2', unit: 'L12', category: '成語詞義',
+        q: '「聽到獲赦的消息，李白□□□□，乘著輕舟順流疾駛返回江陵。」缺空處最適合填入哪個成語？',
+        options: ['A.歸心似箭', 'B.輕描淡寫', 'C.百思不解', 'D.黯然失色'],
+        ans: 0,
+        explanation: '正確答案為 A。「歸心似箭」形容回家的心意像離弦的箭一樣迫切，最符合〈早發白帝城〉的心境。'
+      },
+      {
+        id: 'L12-3', unit: 'L12', category: '課文深究',
+        q: '關於王維〈鳥鳴澗〉的格律、押韻與創作背景，下列敘述何者「正確」？',
+        options: ['A.五言絕句，第二、四句押韻（韻腳：空、中），為到好友皇甫岳山林小築作客時所寫', 'B.七言絕句，第一、二、四句押韻（韻腳：間、還、山）', 'C.作者王維被蘇軾讚為「詩史」，本詩描寫秋天的熱鬧市集', 'D.詩中「月出驚山鳥」的「驚」是指獵人的槍聲嚇醒山鳥'],
+        ans: 0,
+        explanation: '正確答案為 A。王維被蘇軾讚為「詩中有畫，畫中有詩」，〈鳥鳴澗〉為五言絕句，押「空、中」韻；「驚」是指潔白的月光驚醒山林中的鳥雀。'
+      },
+      {
+        id: 'L12-4', unit: 'L12', category: '課文深究',
+        q: '王維〈鳥鳴澗〉「人閒桂花落，夜靜春山空」中的「空」字，蘊含了哪雙重意義？',
+        options: ['A.既指山林安靜無聲、空闊幽靜，也呼應詩人內心平靜無煩事', 'B.既指山上沒有樹木，也指口袋裡沒有錢', 'C.既指天空沒有雲朵，也指山洞裡空無一物', 'D.既指白天沒有行人，也指夜晚沒有月亮'],
+        ans: 0,
+        explanation: '正確答案為 A。「空」既描寫春夜山林的幽靜無聲，更反映詩人內心的「閒適平靜、無世俗煩憂」。'
+      },
+      {
+        id: 'L12-5', unit: 'L12', category: '課文深究',
+        q: '關於李白〈早發白帝城〉的創作背景與格律，下列敘述何者「正確」？',
+        options: ['A.李白流放夜郎行經白帝城遇赦所作；七言絕句，第一、二、四句押韻（韻腳：間、還、山）', 'B.李白在黃鶴樓送別孟浩然所作；五言絕句，第二、四句押韻', 'C.全詩用了好幾個「快」字來強調船行速度很快', 'D.描寫李白逆流而上、辛苦划船前往白帝城的過程'],
+        ans: 0,
+        explanation: '正確答案為 A。本詩為李白流放夜郎遇赦後順流返家所作，屬七言絕句，押「間、還、山」韻；全詩未寫「快」字卻處處展現輕快神速。'
+      },
+      {
+        id: 'L12-6', unit: 'L12', category: '課文深究',
+        q: '〈早發白帝城〉「輕舟已過萬重山」中的「輕舟」為什麼不宜換成「小舟」？',
+        options: ['A.因為「小舟」不符合七言絕句的字數規定', 'B.因為「輕」兼具順流而下船速極快，以及詩人遇赦後心情輕鬆愉快雙重意涵', 'C.因為當時長江上只准行駛大船，不准行駛小舟', 'D.因為「小舟」念起來不押韻'],
+        ans: 1,
+        explanation: '正確答案為 B。「輕」字一語雙關，既表現順流而下船行輕快，更表達詩人重獲自由後如釋重負、輕鬆愉快的心情。'
+      },
+      {
+        id: 'L12-7', unit: 'L12', category: '修辭句型',
+        q: '王維在〈鳥鳴澗〉中寫桂花飄落、月出驚鳥、鳥鳴春澗，反而更凸顯春夜山林的幽靜，這種寫作手法稱為什麼？',
+        options: ['A.以動襯靜、以聲寫靜', 'B.開門見山、首尾呼應', 'C.借古諷今、欲抑先揚', 'D.層層遞進、因果倒置'],
+        ans: 0,
+        explanation: '正確答案為 A。透過細微的動態（花落、月出）與聲音（鳥鳴）反襯環境更加寧靜，即是「以動襯靜、以聲寫靜」。'
+      },
+      {
+        id: 'L12-8', unit: 'L12', category: '修辭句型',
+        q: '〈早發白帝城〉「千里江陵一日還」與「輕舟已過萬重山」，分別運用了哪兩種修辭法？',
+        options: ['A.對比（「千里」與「一日」）與數量誇飾（「萬重山」）', 'B.擬人與設問', 'C.借代與頂真', 'D.排比與類疊'],
+        ans: 0,
+        explanation: '正確答案為 A。「千里」空間之遠對比「一日」時間之短為「對比」；「萬重山」極言山峰之多為數量「誇飾」。'
+      },
+
+      // ==================== 讀寫練功房一〈故事三則〉（8題） ====================
+      {
+        id: 'RW1-1', unit: 'RW1', category: '課文深究',
+        q: '讀寫練功房一〈故事三則〉中的〈折箭〉、〈孩子與青蛙〉、〈竹篩撈水〉，分別改寫自哪三部作品？',
+        options: ['A.《資治通鑑》、《伊索寓言》、《印度寓言》', 'B.《史記》、《安徒生童話》、《伊索寓言》', 'C.《三國演義》、《格林童話》、《聊齋誌異》', 'D.《論語》、《西遊記》、《莊子》'],
+        ans: 0,
+        explanation: '正確答案為 A。〈折箭〉改寫自《資治通鑑》，〈孩子與青蛙〉改寫自《伊索寓言》，〈竹篩撈水〉改寫自《印度寓言》。'
+      },
+      {
+        id: 'RW1-2', unit: 'RW1', category: '課文深究',
+        q: '在〈折箭〉中，吐谷渾國王阿柴病危時，為什麼不直接向兒子們說道理，而要他們先折一枝箭、再折一捆十枝箭？',
+        options: ['A.讓兒子們透過親身體驗「一箭易折，十箭難斷」，深刻體會團結合作的力量', 'B.想測試哪一個兒子力氣最大就當新國王', 'C.因為宮裡的箭太多，需要折斷當作柴火', 'D.因為阿柴忘記怎麼說道理了'],
+        ans: 0,
+        explanation: '正確答案為 A。親自動手體驗比口頭說教更能讓人有所感觸，讓兒子們深刻體會「兄弟同心，其利斷金」的道理。'
+      },
+      {
+        id: 'RW1-3', unit: 'RW1', category: '課文深究',
+        q: '〈折箭〉最後「阿柴離世後，由他的弟弟繼任新王，阿柴的兒子們協助新王，國家日益強大」，印證了哪一句話的道理？',
+        options: ['A.兄弟同心，其利斷金（團結一心，其利斷金）', 'B.一寸光陰一寸金，寸金難買寸光陰', 'C.失敗為成功之母', 'D.己所不欲，勿施於人'],
+        ans: 0,
+        explanation: '正確答案為 A。阿柴的兒子們聽進父親教誨，放下私心團結輔佐新王，正是「兄弟同心，其利斷金」的實踐。'
+      },
+      {
+        id: 'RW1-4', unit: 'RW1', category: '課文深究',
+        q: '在〈孩子與青蛙〉中，一隻勇敢站在荷葉上的青蛙對孩子們大喊了哪一句發人深省的話？',
+        options: ['A.「拜託，別再玩了！對你們來說是玩耍，對我們來說是要命的事啊！」', 'B.「你們丟石頭的水花太小了，再丟大顆一點！」', 'C.「快點跳進池塘裡跟我們一起比賽游泳吧！」', 'D.「荷葉快要被你們踩破了！」'],
+        ans: 0,
+        explanation: '正確答案為 A。青蛙大喊：「拜託，別再玩了！對你們來說是玩耍，對我們來說是要命的事啊！」點出缺乏同理心對他人的傷害。'
+      },
+      {
+        id: 'RW1-5', unit: 'RW1', category: '課文深究',
+        q: '讀完〈孩子與青蛙〉後，我們在與同學互動相處時最應該具備哪一種態度？',
+        options: ['A.不應把快樂建築在別人的痛苦上，與人相處應有更多同理心', 'B.只要自己覺得好玩，就可以隨意捉弄別人', 'C.看到同學功課不好時，大家一起嘲笑他', 'D.遇到危險時自己先逃跑就好'],
+        ans: 0,
+        explanation: '正確答案為 A。〈孩子與青蛙〉提醒我們不應把快樂建築在別人的痛苦上，與人相處應設身處地發揮同理心。'
+      },
+      {
+        id: 'RW1-6', unit: 'RW1', category: '課文深究',
+        q: '在〈竹篩撈水〉中，男孩用裝木炭的竹篩去河裡打水，雖然水從縫隙流光看似徒勞無功，卻帶來了什麼意想不到的改變？',
+        options: ['A.竹篩原本沾滿木炭的髒汙被河水洗得乾乾淨淨', 'B.竹篩變成了一個不會漏水的金水桶', 'C.河裡的小魚全部跑進竹篩裡', 'D.竹篩被河水沖斷成兩半'],
+        ans: 0,
+        explanation: '正確答案為 A。雖然水沒留在竹篩裡，但原本黑髒的竹篩卻被河水洗淨了髒汙，爺爺藉此比喻讀書與努力能潛移默化、滌淨心靈。'
+      },
+      {
+        id: 'RW1-7', unit: 'RW1', category: '課文深究',
+        q: '下列哪一個生活實例最符合〈竹篩撈水〉所傳達的主旨？',
+        options: ['A.小宇每天努力練習接力賽，雖然校慶比賽沒有拿到第一名，但體力與運動習慣都大幅進步了', 'B.全班同學分工合作打掃教室，很快就完成清潔工作', 'C.小華為了好玩把同學的文具藏起來', 'D.小美覺得數學題太難就直接放棄不寫'],
+        ans: 0,
+        explanation: '正確答案為 A。〈竹篩撈水〉主旨為「沒有好結果不等於失敗，凡事盡心盡力，過程中自會有所收穫與成長」，A 選項最貼切。'
+      },
+      {
+        id: 'RW1-8', unit: 'RW1', category: '成語詞義',
+        q: '男孩用竹篩打水時，一開始抱怨：「用竹篩撈水根本□□□□！」缺空處最適合填入哪個形容白費力氣的成語？',
+        options: ['A.徒勞無功', 'B.團結一心', 'C.恍然大悟', 'D.歸心似箭'],
+        ans: 0,
+        explanation: '正確答案為 A。「徒勞無功」指白費力氣而沒有成就或效果，符合男孩一開始看到水全漏光時的想法。'
+      },
+
+      // ==================== 讀寫練功房二〈極地逐光〉（8題） ====================
+      {
+        id: 'RW2-1', unit: 'RW2', category: '課文深究',
+        q: '在讀寫練功房二〈極地逐光〉（作者：陳郁如）中，作者與羅伯前往加拿大西北方的哪一座小鎮追尋極光？',
+        options: ['A.黃刀鎮', 'B.溫哥華', 'C.多倫多', 'D.渥太華'],
+        ans: 0,
+        explanation: '正確答案為 A。三月時他們驅車前往加拿大西北方的「黃刀鎮」，據說一年之中約有 250 天可以看到極光。'
+      },
+      {
+        id: 'RW2-2', unit: 'RW2', category: '課文深究',
+        q: '啟程前往黃刀鎮時收到超級暴風雪預報，作者與羅伯決定先停留在南部的哪一座城市兩天避開風暴？',
+        options: ['A.卡加利', 'B.魁北克', 'C.蒙特婁', 'D.西雅圖'],
+        ans: 0,
+        explanation: '正確答案為 A。他們決定先停留在南部的「卡加利」兩天，不過在距離卡加利還有兩小時車程時仍遇上了超級暴風雪。'
+      },
+      {
+        id: 'RW2-3', unit: 'RW2', category: '課文深究',
+        q: '抵達黃刀鎮的第一晚，氣象預報說看到極光的機會不大，但他們依然在曠野等待許久，回程路上仍不死心仰望天空，這展現了什麼精神？',
+        options: ['A.對極光美景的嚮往與不輕易放棄的堅持', 'B.因為車子沒油只好停在路邊看天空', 'C.不相信科學家與氣象預報的固執', 'D.想在雪地裡尋找迷路的野生動物'],
+        ans: 0,
+        explanation: '正確答案為 A。因為嚮往極光、不輕易放棄，在回程路上仍不死心仰望天空，才幸運看見極光從細線橫展成舞臺的奇景。'
+      },
+      {
+        id: 'RW2-4', unit: 'RW2', category: '課文深究',
+        q: '連續四晚享受極光之美後，旅程的最後一夜，作者與羅伯在什麼地方欣賞極光，認為「沒有比這個更完美的句點了」？',
+        options: ['A.在結冰的湖面上滑行賞極光', 'B.在溫暖的旅館大廳透過玻璃窗看極光', 'C.在卡加利的機場候機室', 'D.在高速行駛的越野車車頂上'],
+        ans: 0,
+        explanation: '正確答案為 A。最後一夜，兩人在「結冰的湖面上滑行」，看著極光在天上舞動，為極光之旅畫下最完美的句點。'
+      },
+      {
+        id: 'RW2-5', unit: 'RW2', category: '修辭句型',
+        q: '「強勁的氣流在這片大地橫掃肆虐，就像是萬把無形的尖刀，企圖切割世間的靈魂。」這句話運用了哪種修辭法？',
+        options: ['A.譬喻', 'B.設問', 'C.對偶', 'D.頂真'],
+        ans: 0,
+        explanation: '正確答案為 A。使用喻詞「就像是」，將強勁的暴風雪氣流比喻成「萬把無形的尖刀」，屬於譬喻修辭。'
+      },
+      {
+        id: 'RW2-6', unit: 'RW2', category: '修辭句型',
+        q: '「我們的越野車宛如海中的衝浪板，在強風中漂浮、滑行。」作者透過這個譬喻想表達什麼感受？',
+        options: ['A.路面結冰積雪加上強風吹襲，車身劇烈搖晃、難以掌控的驚險折騰', 'B.開越野車就像在夏天海邊衝浪一樣涼爽愜意', 'C.越野車具備在海上航行的特殊功能', 'D.車子行駛的速度非常緩慢平穩'],
+        ans: 0,
+        explanation: '正確答案為 A。把越野車比喻成海中的衝浪板，生動寫出暴風雪中路面極滑、強風吹襲下車身漂浮滑行的驚險感受。'
+      },
+      {
+        id: 'RW2-7', unit: 'RW2', category: '修辭句型',
+        q: '作者描寫極光「有亮綠、清綠、黃綠、朦朧綠、霧狀綠，甚至還可以看到淺紅、淡紅、深紅、淡紫、醬紫色」，主要運用了哪種感官摹寫？',
+        options: ['A.視覺摹寫', 'B.聽覺摹寫', 'C.嗅覺摹寫', 'D.味覺摹寫'],
+        ans: 0,
+        explanation: '正確答案為 A。運用豐富細膩的色彩詞彙描繪極光多層次的顏色變化，屬於「視覺摹寫」。'
+      },
+      {
+        id: 'RW2-8', unit: 'RW2', category: '成語詞義',
+        q: '「暴風雪終究不是□□□□的老爺爺，不會等你準備好才登場。」缺空處應填入哪個形容和藹仁慈的成語？',
+        options: ['A.慈眉善目', 'B.張牙舞爪', 'C.目瞪口呆', 'D.奇思妙想'],
+        ans: 0,
+        explanation: '正確答案為 A。「慈眉善目」形容仁慈和善的容貌，作者用「不是慈眉善目的老爺爺」轉化描寫暴風雪的凌厲無情。'
+      }
+    ];
+
+    /*************************************************************************
+     * 4. 學習進度狀態與版本化 localStorage 管理
+     *************************************************************************/
+    const STORAGE_KEY = 'chinese_5a_island_app_v3_verified';
+
+    let userData = {
+      stars: { L7: 0, L8: 0, L9: 0, L10: 0, L11: 0, L12: 0, RW1: 0, RW2: 0 },
+      cleared: { L7: false, L8: false, L9: false, L10: false, L11: false, L12: false, RW1: false, RW2: false },
+      badges: { L7: false, L8: false, L9: false, L10: false, L11: false, L12: false, RW1: false, RW2: false },
+      coins: 0,
+      wrongIds: []
+    };
+
+    let currentQuiz = {
+      mode: 'island', // 'island' | 'wrong' | 'final'
+      unitId: null,
+      title: '',
+      questions: [],
+      index: 0,
+      correctCount: 0,
+      combo: 0,
+      answered: false
+    };
+
+    function loadUserData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.stars && parsed.cleared) {
+            userData = {
+              stars: { ...userData.stars, ...parsed.stars },
+              cleared: { ...userData.cleared, ...parsed.cleared },
+              badges: { ...userData.badges, ...(parsed.badges || {}) },
+              coins: Number(parsed.coins) || 0,
+              wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : []
+            };
+          }
+        }
+      } catch (e) {
+        // 忽略瀏覽器隱私模式存取限制
+      }
+    }
+
+    function saveUserData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+      } catch (e) {
+        // 忽略瀏覽器隱私模式存取限制
+      }
+    }
+
+    function getClearedCount() {
+      return Object.values(userData.cleared).filter(Boolean).length;
+    }
+
+    function getTotalStarsCount() {
+      return Object.values(userData.stars).reduce((acc, v) => acc + (Number(v) || 0), 0);
+    }
+
+    function getExplorerRank(clearedCount, coins) {
+      if (clearedCount >= 8) return '詩情航海王';
+      if (clearedCount >= 5 || coins >= 400) return '魔法建築師';
+      if (clearedCount >= 2 || coins >= 150) return '語文小勇士';
+      return '見習水手';
+    }
+
+    /*************************************************************************
+     * 5. 渲染頂部儀表板與 8 座學習島地圖
+     *************************************************************************/
+    function renderDashboard() {
+      const clearedCount = getClearedCount();
+      const totalStars = getTotalStarsCount();
+      const coins = userData.coins || 0;
+      const rank = getExplorerRank(clearedCount, coins);
+      const percent = Math.round((clearedCount / 8) * 100);
+
+      document.getElementById('stat-cleared').textContent = clearedCount;
+      document.getElementById('stat-stars').textContent = totalStars;
+      document.getElementById('stat-coins').textContent = coins;
+      document.getElementById('stat-rank').textContent = rank;
+      document.getElementById('stat-wrong-count').textContent = userData.wrongIds.length;
+
+      document.getElementById('map-progress-text').textContent = `${clearedCount} / 8 島（${percent}%）`;
+      document.getElementById('map-progress-bar').style.width = `${percent}%`;
+    }
+
+    function renderIslands() {
+      const grid = document.getElementById('islands-grid');
+      grid.innerHTML = '';
+
+      ISLANDS.forEach((island) => {
+        const stars = userData.stars[island.id] || 0;
+        const isCleared = !!userData.cleared[island.id];
+        const hasBadge = !!userData.badges[island.id];
+
+        let starsHtml = '';
+        for (let i = 1; i <= 3; i++) {
+          starsHtml += i <= stars
+            ? '<span class="text-[#D97706] text-lg drop-shadow-sm">★</span>'
+            : '<span class="text-slate-300 text-lg">★</span>';
+        }
+
+        const card = document.createElement('article');
+        card.className = `island-card bg-white rounded-3xl overflow-hidden border-2 ${isCleared ? 'border-[#0D9488]' : 'border-[#D97706]/30'} shadow-md flex flex-col justify-between`;
+        card.innerHTML = `
+          <div>
+            <!-- 島嶼頂部橫幅 -->
+            <div class="${island.headerBg} p-4 text-white relative overflow-hidden">
+              <div class="absolute -right-2 -bottom-2 text-6xl opacity-20 select-none pointer-events-none">${island.emoji}</div>
+              <div class="flex items-center justify-between relative z-10 gap-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/25 text-xs font-black shrink-0">
+                  ${island.lessonLabel}
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-black/25 text-[11px] font-bold truncate">
+                  ${island.genre}
+                </span>
+              </div>
+              <div class="mt-2.5 flex items-center gap-2.5 relative z-10">
+                <div class="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+                  ${island.emoji}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-round-tc text-lg font-black truncate">${island.islandName}</h3>
+                  <p class="text-xs text-amber-100 font-medium truncate">${island.lessonTitle}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 星等與通關徽章狀態 -->
+            <div class="px-4 pt-3 pb-2.5 flex items-center justify-between border-b border-slate-100">
+              <div class="flex items-center gap-0.5" aria-label="獲得 ${stars} 顆星">
+                ${starsHtml}
+              </div>
+              <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${hasBadge ? 'bg-teal-50 text-[#0D9488] border border-teal-200' : isCleared ? 'bg-amber-50 text-[#D97706]' : 'bg-slate-100 text-slate-400'}">
+                ${hasBadge ? `🏅 ${island.badgeName}` : isCleared ? '✅ 已通關' : '未通關'}
+              </span>
+            </div>
+          </div>
+
+          <!-- 登島秘笈 & 闖關挑戰 按鈕 -->
+          <div class="p-4 grid grid-cols-2 gap-2.5">
+            <button onclick="openGuide('${island.id}')" class="py-2.5 px-2 rounded-xl bg-[#FDF8EE] hover:bg-amber-100 text-[#1E3A5F] font-black text-xs sm:text-sm border border-[#D97706]/40 transition active:scale-95 flex items-center justify-center gap-1">
+              <span>📖 登島秘笈</span>
+            </button>
+            <button onclick="startIslandQuiz('${island.id}')" class="py-2.5 px-2 rounded-xl bg-[#1E3A5F] hover:bg-slate-800 text-amber-200 font-black text-xs sm:text-sm shadow-sm transition active:scale-95 flex items-center justify-center gap-1">
+              <span>⚔️ 闖關挑戰</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /*************************************************************************
+     * 6. 視圖切換（地圖 / 答題 / 結算 / 教師出題工作臺）
+     *************************************************************************/
+    function switchMainView(viewName) {
+      playSound('click');
+      ['view-map', 'view-quiz', 'view-result', 'view-teacher'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      if (viewName === 'map') {
+        document.getElementById('view-map').classList.remove('hidden');
+        renderDashboard();
+        renderIslands();
+      } else if (viewName === 'teacher') {
+        document.getElementById('view-teacher').classList.remove('hidden');
+        initTeacherWorkbenchIfNeeded();
+      } else if (viewName === 'quiz') {
+        document.getElementById('view-quiz').classList.remove('hidden');
+      } else if (viewName === 'result') {
+        document.getElementById('view-result').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*************************************************************************
+     * 7. 「📖 登島秘笈」彈窗
+     *************************************************************************/
+    function openGuide(unitId) {
+      playSound('click');
+      const island = ISLANDS.find(i => i.id === unitId);
+      if (!island) return;
+
+      const header = document.getElementById('guide-header');
+      header.className = `p-5 sm:p-6 text-white flex items-center justify-between ${island.headerBg}`;
+      document.getElementById('guide-emoji').textContent = island.emoji;
+      document.getElementById('guide-lesson-label').textContent = `${island.lessonLabel}・${island.islandName}｜${island.genre}`;
+      document.getElementById('guide-title').textContent = island.lessonTitle;
+
+      const body = document.getElementById('guide-body');
+      body.innerHTML = island.guide.map(sec => `
+        <div class="rounded-2xl bg-white border border-amber-200 p-4 space-y-2 shadow-sm">
+          <h4 class="font-round-tc font-black text-[#1E3A5F] text-base sm:text-lg">${sec.title}</h4>
+          <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside">
+            ${sec.items.map(item => `<li class="leading-relaxed">${item}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      document.getElementById('btn-guide-start-quiz').onclick = () => {
+        closeModal('modal-guide');
+        startIslandQuiz(unitId);
+      };
+
+      document.getElementById('modal-guide').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /*************************************************************************
+     * 8. 「📦 錯題寶箱」系統
+     *************************************************************************/
+    function openWrongChest() {
+      playSound('click');
+      const body = document.getElementById('wrong-modal-body');
+      const startBtn = document.getElementById('btn-start-wrong-quiz');
+
+      if (userData.wrongIds.length === 0) {
+        body.innerHTML = `
+          <div class="py-10 text-center space-y-3">
+            <div class="text-6xl">✨</div>
+            <h4 class="font-round-tc text-xl font-black text-[#0D9488]">太棒了！錯題寶箱空空如也！</h4>
+            <p class="text-sm text-slate-600">目前沒有待消滅的錯題，快去各座學習島或黃金寶藏島挑戰吧！</p>
+          </div>
+        `;
+        startBtn.classList.add('hidden');
+      } else {
+        startBtn.classList.remove('hidden');
+        const wrongQs = userData.wrongIds
+          .map(id => QUESTION_BANK.find(q => q.id === id))
+          .filter(Boolean);
+
+        body.innerHTML = wrongQs.map((q, idx) => {
+          const island = ISLANDS.find(i => i.id === q.unit);
+          return `
+            <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-1 shadow-sm">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+                <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-[#E11D48]">${island ? island.shortName : q.unit}</span>
+                <span class="text-[#0D9488]">【${q.category}】</span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-[#1E3A5F]">${idx + 1}. ${q.q}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('modal-wrong').classList.remove('hidden');
+    }
+
+    function startWrongQuiz() {
+      closeModal('modal-wrong');
+      const wrongQs = userData.wrongIds
+        .map(id => QUESTION_BANK.find(q => q.id === id))
+        .filter(Boolean);
+      if (wrongQs.length === 0) return;
+
+      launchQuiz({
+        mode: 'wrong',
+        unitId: null,
+        title: '📦 錯題寶箱特訓重練',
+        questions: shuffleArray(wrongQs)
+      });
+    }
+
+    /*************************************************************************
+     * 9. 闖關測驗核心引擎
+     *************************************************************************/
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startIslandQuiz(unitId) {
+      playSound('click');
+      const island = ISLANDS.find(i => i.id === unitId);
+      const qs = QUESTION_BANK.filter(q => q.unit === unitId);
+      launchQuiz({
+        mode: 'island',
+        unitId: unitId,
+        title: `${island.lessonLabel}・${island.islandName}`,
+        questions: qs
+      });
+    }
+
+    function startFinalExam() {
+      playSound('click');
+      const sampled = shuffleArray(QUESTION_BANK).slice(0, 15);
+      launchQuiz({
+        mode: 'final',
+        unitId: null,
+        title: '🏆 黃金寶藏島・期末總複習模擬考（15題）',
+        questions: sampled
+      });
+    }
+
+    function launchQuiz({ mode, unitId, title, questions }) {
+      currentQuiz = {
+        mode,
+        unitId,
+        title,
+        questions,
+        index: 0,
+        correctCount: 0,
+        combo: 0,
+        answered: false
+      };
+
+      switchMainView('quiz');
+      document.getElementById('quiz-mode-title').textContent = title;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQuiz.questions[currentQuiz.index];
+      const total = currentQuiz.questions.length;
+      const island = ISLANDS.find(i => i.id === q.unit);
+      currentQuiz.answered = false;
+
+      document.getElementById('quiz-counter').textContent = `${currentQuiz.index + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuiz.index + 1) / total) * 100}%`;
+      document.getElementById('q-category').textContent = `【${q.category}】`;
+      document.getElementById('q-unit-tag').textContent = island ? island.shortName : q.unit;
+      document.getElementById('q-text').textContent = q.q;
+
+      const comboBadge = document.getElementById('combo-badge');
+      if (currentQuiz.combo >= 2) {
+        comboBadge.textContent = `🔥 連勝 ${currentQuiz.combo} 題`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      document.getElementById('wrong-eliminated-toast').classList.add('hidden');
+      document.getElementById('teacher-explanation').classList.add('hidden');
+
+      const optionsBox = document.getElementById('q-options');
+      optionsBox.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-[#FDF8EE]/70 hover:bg-amber-50 hover:border-[#D97706] font-bold text-base sm:text-lg text-[#1E3A5F] transition flex items-center justify-between gap-3 active:scale-[0.99]';
+        btn.innerHTML = `<span>${optText}</span><span class="opt-mark text-xl shrink-0"></span>`;
+        btn.onclick = () => selectOption(idx);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx) {
+      if (currentQuiz.answered) return;
+      currentQuiz.answered = true;
+
+      const q = currentQuiz.questions[currentQuiz.index];
+      const isCorrect = selectedIdx === q.ans;
+      const optionBtns = document.querySelectorAll('#q-options button');
+
+      optionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-amber-50', 'hover:border-[#D97706]');
+        const mark = btn.querySelector('.opt-mark');
+
+        if (idx === q.ans) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#0D9488] bg-teal-50 font-black text-base sm:text-lg text-teal-950 flex items-center justify-between gap-3 shadow-sm';
+          mark.textContent = '✅';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#E11D48] bg-rose-50 font-bold text-base sm:text-lg text-rose-900 flex items-center justify-between gap-3';
+          mark.textContent = '❌';
+        } else {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 opacity-55 font-medium text-base sm:text-lg text-slate-500 flex items-center justify-between gap-3';
+        }
+      });
+
+      const expBox = document.getElementById('teacher-explanation');
+      const expTitle = document.getElementById('exp-status-title');
+      document.getElementById('exp-text').textContent = q.explanation;
+
+      if (isCorrect) {
+        playSound('correct');
+        currentQuiz.correctCount++;
+        currentQuiz.combo++;
+        userData.coins = (userData.coins || 0) + 10;
+        saveUserData();
+        renderDashboard();
+
+        expBox.className = 'rounded-2xl p-5 border-2 border-[#0D9488] bg-teal-50/90 transition-all animate-pop';
+        expTitle.className = 'font-black text-base sm:text-lg text-[#0D9488]';
+        expTitle.textContent = currentQuiz.combo >= 3
+          ? `🎉 答對了（+10🪙）！已經連勝 ${currentQuiz.combo} 題！`
+          : '🎉 答對了（+10🪙）！觀念非常紮實！';
+
+        // 若在錯題寶箱模式答對，立即從錯題寶箱移除
+        if (currentQuiz.mode === 'wrong') {
+          const pos = userData.wrongIds.indexOf(q.id);
+          if (pos !== -1) {
+            userData.wrongIds.splice(pos, 1);
+            saveUserData();
+            renderDashboard();
+            document.getElementById('wrong-eliminated-toast').classList.remove('hidden');
+          }
+        }
+      } else {
+        playSound('wrong');
+        currentQuiz.combo = 0;
+        expBox.className = 'rounded-2xl p-5 border-2 border-[#E11D48] bg-rose-50/90 transition-all animate-pop';
+        expTitle.className = 'font-black text-base sm:text-lg text-[#E11D48]';
+        expTitle.textContent = '💡 答錯囉！已自動收入「📦 錯題寶箱」以便特訓重練！';
+
+        if (!userData.wrongIds.includes(q.id)) {
+          userData.wrongIds.push(q.id);
+          saveUserData();
+          renderDashboard();
+        }
+      }
+
+      const comboBadge = document.getElementById('combo-badge');
+      if (currentQuiz.combo >= 2) {
+        comboBadge.textContent = `🔥 連勝 ${currentQuiz.combo} 題`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      const nextBtn = document.getElementById('btn-next-q');
+      nextBtn.textContent = currentQuiz.index === currentQuiz.questions.length - 1 ? '查看試煉成果 🏆' : '下一題 →';
+      expBox.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentQuiz.index < currentQuiz.questions.length - 1) {
+        currentQuiz.index++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    /*************************************************************************
+     * 10. 結算與「黃金寶藏島期末探險證書」生成
+     *************************************************************************/
+    function finishQuiz() {
+      switchMainView('result');
+
+      const total = currentQuiz.questions.length;
+      const correct = currentQuiz.correctCount;
+      const score = Math.round((correct / total) * 100);
+
+      const emojiEl = document.getElementById('result-emoji');
+      const titleEl = document.getElementById('result-title');
+      const subEl = document.getElementById('result-subtitle');
+      const scoreBox = document.getElementById('result-score-box');
+      const badgeBox = document.getElementById('result-badge-unlock');
+      const certGen = document.getElementById('certificate-generator');
+      const certWrap = document.getElementById('certificate-wrapper');
+      const retryBtn = document.getElementById('btn-retry');
+
+      badgeBox.classList.add('hidden');
+      certGen.classList.add('hidden');
+      certWrap.classList.add('hidden');
+      retryBtn.classList.remove('hidden');
+
+      if (currentQuiz.mode === 'island') {
+        const island = ISLANDS.find(i => i.id === currentQuiz.unitId);
+        let earnedStars = 0;
+        if (correct === 8) earnedStars = 3;
+        else if (correct >= 6) earnedStars = 2;
+        else if (correct >= 3) earnedStars = 1;
+
+        const passed = correct >= 6;
+        let bonusCoins = 0;
+        if (passed && !userData.cleared[island.id]) {
+          userData.cleared[island.id] = true;
+          bonusCoins += 50;
+        }
+        if (earnedStars > (userData.stars[island.id] || 0)) {
+          userData.stars[island.id] = earnedStars;
+        }
+        let newlyBadge = false;
+        if (earnedStars === 3 && !userData.badges[island.id]) {
+          userData.badges[island.id] = true;
+          newlyBadge = true;
+          bonusCoins += 30;
+        }
+        userData.coins = (userData.coins || 0) + bonusCoins;
+        saveUserData();
+        renderDashboard();
+
+        if (passed) playSound('win');
+
+        emojiEl.textContent = earnedStars === 3 ? '🏆' : passed ? '🌟' : '⛵';
+        titleEl.textContent = `${island.lessonLabel}・${island.islandName} 試煉結算`;
+        subEl.textContent = `你答對了 ${correct} / ${total} 題（正確率 ${score}%）${bonusCoins > 0 ? `，額外獲得通關獎勵 +${bonusCoins} 🪙！` : '！'}`;
+
+        let starsHtml = '';
+        for (let i = 1; i <= 3; i++) {
+          starsHtml += i <= earnedStars
+            ? '<span class="text-[#D97706] text-4xl mx-1 drop-shadow">★</span>'
+            : '<span class="text-slate-300 text-4xl mx-1">★</span>';
+        }
+        scoreBox.innerHTML = `
+          <div class="mb-1">${starsHtml}</div>
+          <div class="text-sm font-black text-[#1E3A5F]">${passed ? '🎊 恭喜通關島嶼！（答對6題以上）' : '💪 答對 6 題即可通關，再接再厲！'}</div>
+        `;
+
+        if (earnedStars === 3) {
+          badgeBox.classList.remove('hidden');
+          badgeBox.innerHTML = newlyBadge
+            ? `🎊 滿分通關！解鎖全新榮譽：<strong>🏅 ${island.badgeName}</strong>！`
+            : `🏅 你已擁有 <strong>${island.badgeName}</strong>，繼續保持滿分實力！`;
+        }
+      } else if (currentQuiz.mode === 'wrong') {
+        playSound('win');
+        emojiEl.textContent = '📦';
+        titleEl.textContent = '錯題寶箱特訓重練完成！';
+        subEl.textContent = `本次成功消滅了 ${correct} 題錯題，目前寶箱還剩下 ${userData.wrongIds.length} 題。`;
+        scoreBox.innerHTML = `
+          <div class="text-3xl font-black text-[#0D9488]">${correct} / ${total} 題答對</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">答對的題目都已從錯題寶箱中移除！</div>
+        `;
+        if (userData.wrongIds.length === 0) {
+          retryBtn.classList.add('hidden');
+        }
+      } else if (currentQuiz.mode === 'final') {
+        if (score >= 80) {
+          playSound('win');
+          userData.coins = (userData.coins || 0) + 100;
+          saveUserData();
+          renderDashboard();
+        }
+        emojiEl.textContent = score >= 80 ? '🏆' : '🧭';
+        titleEl.textContent = '黃金寶藏島・期末總複習模擬考結果';
+        subEl.textContent = `全 8 單元隨機 15 題試煉，你答對了 ${correct} 題！`;
+        scoreBox.innerHTML = `
+          <div class="text-4xl font-black ${score >= 80 ? 'text-[#E11D48]' : 'text-[#D97706]'}">${score} 分</div>
+          <div class="text-xs font-bold text-slate-600 mt-1">${score >= 80 ? '🎉 達標 80 分！獲得探險證書領取資格（+100🪙）！' : '💪 差一點就達 80 分囉，去錯題寶箱複習後再戰！'}</div>
+        `;
+
+        if (score >= 80) {
+          certGen.classList.remove('hidden');
+        }
+      }
+    }
+
+    function generateCertificate() {
+      const cls = document.getElementById('input-class').value.trim() || '五年3班';
+      const name = document.getElementById('input-name').value.trim();
+      if (!name) {
+        showToast('請先輸入你的姓名，才能印在證書上喔！');
+        document.getElementById('input-name').focus();
+        return;
+      }
+
+      playSound('win');
+      const total = currentQuiz.questions.length;
+      const score = Math.round((currentQuiz.correctCount / total) * 100);
+      const cleared = getClearedCount();
+      const coins = userData.coins || 0;
+      const today = new Date();
+      const dateStr = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+
+      document.getElementById('cert-class').textContent = cls;
+      document.getElementById('cert-name').textContent = name;
+      document.getElementById('cert-score').textContent = `${score} 分`;
+      document.getElementById('cert-rank').textContent = getExplorerRank(cleared, coins);
+      document.getElementById('cert-coins').textContent = `${coins} 🪙`;
+      document.getElementById('cert-date').textContent = dateStr;
+
+      document.getElementById('certificate-wrapper').classList.remove('hidden');
+      document.getElementById('certificate-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function printCertificate() {
+      const staging = document.getElementById('print-staging-container');
+      const certNode = document.getElementById('certificate-print-area').cloneNode(true);
+      certNode.style.maxWidth = '820px';
+      certNode.style.margin = '20mm auto';
+      staging.innerHTML = '';
+      staging.appendChild(certNode);
+
+      document.body.classList.remove('printing-exam');
+      document.body.classList.add('printing-cert');
+      window.print();
+    }
+
+    function retryCurrentQuiz() {
+      if (currentQuiz.mode === 'island') {
+        startIslandQuiz(currentQuiz.unitId);
+      } else if (currentQuiz.mode === 'wrong') {
+        startWrongQuiz();
+      } else {
+        startFinalExam();
+      }
+    }
+
+    /*************************************************************************
+     * 11. 👩‍🏫 教師出題匯出工作臺（智慧平均抽題、Word 表格匯出、多頁分頁列印）
+     *************************************************************************/
+    const TEACHER_CATEGORIES = ['全部', '字音字形', '成語詞義', '課文深究', '修辭句型'];
+
+    let teacherState = {
+      initialized: false,
+      selectedUnits: ['L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'RW1', 'RW2'],
+      selectedCategory: '全部',
+      pickMode: 'auto', // 'auto' | 'manual'
+      selectedQuestionIds: [],
+      layout: 'B4' // 'B4' | 'A4'
+    };
+
+    function initTeacherWorkbenchIfNeeded() {
+      if (!teacherState.initialized) {
+        teacherState.initialized = true;
+        renderTeacherControls();
+        autoDrawQuestions();
+      } else {
+        renderExamPreview();
+      }
+    }
+
+    function renderTeacherControls() {
+      // 1. 渲染 8 單元勾選框
+      const unitsBox = document.getElementById('teacher-units-box');
+      unitsBox.innerHTML = ISLANDS.map(island => {
+        const checked = teacherState.selectedUnits.includes(island.id);
+        return `
+          <label class="cursor-pointer flex items-center gap-2 p-2 rounded-xl border ${checked ? 'border-[#0D9488] bg-teal-50/70 text-[#1E3A5F]' : 'border-slate-200 bg-slate-50 text-slate-500'} text-xs font-bold transition">
+            <input type="checkbox" value="${island.id}" ${checked ? 'checked' : ''} onchange="toggleTeacherUnit('${island.id}')" class="accent-[#0D9488] w-4 h-4 shrink-0" />
+            <span class="truncate">${island.lessonLabel} ${island.lessonTitle.split('（')[0]}</span>
+          </label>
+        `;
+      }).join('');
+
+      // 2. 渲染題型篩選按鈕
+      const catBox = document.getElementById('teacher-categories-box');
+      catBox.innerHTML = TEACHER_CATEGORIES.map(cat => {
+        const active = teacherState.selectedCategory === cat;
+        return `
+          <button onclick="setTeacherCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-black border transition ${active ? 'bg-[#1E3A5F] text-amber-200 border-[#1E3A5F]' : 'bg-[#FDF8EE] text-[#1E3A5F] border-amber-200 hover:bg-amber-100'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      updateTeacherFilteredPoolBadge();
+      renderManualQuestionList();
+    }
+
+    function getFilteredTeacherPool() {
+      return QUESTION_BANK.filter(q => {
+        const unitMatch = teacherState.selectedUnits.includes(q.unit);
+        const catMatch = teacherState.selectedCategory === '全部' || q.category === teacherState.selectedCategory;
+        return unitMatch && catMatch;
+      });
+    }
+
+    function updateTeacherFilteredPoolBadge() {
+      const pool = getFilteredTeacherPool();
+      document.getElementById('teacher-pool-badge').textContent = `符合 ${pool.length} 題`;
+    }
+
+    function toggleTeacherUnit(unitId) {
+      playSound('click');
+      const idx = teacherState.selectedUnits.indexOf(unitId);
+      if (idx === -1) {
+        teacherState.selectedUnits.push(unitId);
+      } else {
+        teacherState.selectedUnits.splice(idx, 1);
+      }
+      renderTeacherControls();
+      if (teacherState.pickMode === 'auto') {
+        autoDrawQuestions();
+      } else {
+        const poolIds = new Set(getFilteredTeacherPool().map(q => q.id));
+        teacherState.selectedQuestionIds = teacherState.selectedQuestionIds.filter(id => poolIds.has(id));
+        renderManualQuestionList();
+        renderExamPreview();
+      }
+    }
+
+    function selectAllUnits(selectAll) {
+      playSound('click');
+      teacherState.selectedUnits = selectAll ? ISLANDS.map(i => i.id) : [];
+      renderTeacherControls();
+      if (teacherState.pickMode === 'auto') {
+        autoDrawQuestions();
+      } else {
+        if (!selectAll) teacherState.selectedQuestionIds = [];
+        renderManualQuestionList();
+        renderExamPreview();
+      }
+    }
+
+    function setTeacherCategory(cat) {
+      playSound('click');
+      teacherState.selectedCategory = cat;
+      renderTeacherControls();
+      if (teacherState.pickMode === 'auto') {
+        autoDrawQuestions();
+      } else {
+        renderManualQuestionList();
+        renderExamPreview();
+      }
+    }
+
+    function setPickMode(mode) {
+      playSound('click');
+      teacherState.pickMode = mode;
+      const tabAuto = document.getElementById('tab-auto-pick');
+      const tabManual = document.getElementById('tab-manual-pick');
+      const panelAuto = document.getElementById('panel-auto-pick');
+      const panelManual = document.getElementById('panel-manual-pick');
+
+      if (mode === 'auto') {
+        tabAuto.className = 'py-2 rounded-lg font-black text-xs sm:text-sm bg-[#1E3A5F] text-white shadow transition';
+        tabManual.className = 'py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:text-[#1E3A5F] transition';
+        panelAuto.classList.remove('hidden');
+        panelManual.classList.add('hidden');
+      } else {
+        tabManual.className = 'py-2 rounded-lg font-black text-xs sm:text-sm bg-[#1E3A5F] text-white shadow transition';
+        tabAuto.className = 'py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:text-[#1E3A5F] transition';
+        panelManual.classList.remove('hidden');
+        panelAuto.classList.add('hidden');
+        renderManualQuestionList();
+      }
+    }
+
+    function setQuickDrawCount(n) {
+      playSound('click');
+      document.getElementById('teacher-draw-count').value = n;
+      autoDrawQuestions();
+    }
+
+    /**
+     * 🎲 智慧隨機抽題：設定 5~40 題，自動平均分配各所選單元（Round-Robin 分層抽樣）
+     */
+    function autoDrawQuestions() {
+      const inputEl = document.getElementById('teacher-draw-count');
+      let targetCount = parseInt(inputEl.value, 10);
+      if (isNaN(targetCount) || targetCount < 5) targetCount = 5;
+      if (targetCount > 40) targetCount = 40;
+      inputEl.value = targetCount;
+
+      const pool = getFilteredTeacherPool();
+      if (pool.length === 0) {
+        teacherState.selectedQuestionIds = [];
+        renderManualQuestionList();
+        renderExamPreview();
+        return;
+      }
+
+      // 依所選單元分組並各自洗牌
+      const unitBuckets = teacherState.selectedUnits
+        .map(uId => shuffleArray(pool.filter(q => q.unit === uId)))
+        .filter(bucket => bucket.length > 0);
+
+      const drawn = [];
+      let round = 0;
+      while (drawn.length < targetCount && drawn.length < pool.length) {
+        let addedInRound = false;
+        for (const bucket of unitBuckets) {
+          if (round < bucket.length && drawn.length < targetCount) {
+            drawn.push(bucket[round]);
+            addedInRound = true;
+          }
+        }
+        if (!addedInRound) break;
+        round++;
+      }
+
+      // 依照課次與題庫原順序排列，使試卷結構更符合段考邏輯
+      const orderMap = new Map(QUESTION_BANK.map((q, idx) => [q.id, idx]));
+      drawn.sort((a, b) => orderMap.get(a.id) - orderMap.get(b.id));
+
+      teacherState.selectedQuestionIds = drawn.map(q => q.id);
+      renderManualQuestionList();
+      renderExamPreview();
+    }
+
+    function renderManualQuestionList() {
+      const listBox = document.getElementById('teacher-manual-list');
+      const pool = getFilteredTeacherPool();
+
+      if (pool.length === 0) {
+        listBox.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">請先在上方勾選至少一個命題單元。</p>';
+        return;
+      }
+
+      listBox.innerHTML = pool.map(q => {
+        const checked = teacherState.selectedQuestionIds.includes(q.id);
+        const island = ISLANDS.find(i => i.id === q.unit);
+        return `
+          <label class="cursor-pointer flex items-start gap-2 p-2.5 rounded-xl border ${checked ? 'border-[#1E3A5F] bg-white' : 'border-slate-200 bg-white/60 opacity-75'} text-xs transition">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleManualQuestion('${q.id}')" class="mt-0.5 accent-[#1E3A5F] w-4 h-4 shrink-0" />
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#0D9488]">[${island ? island.lessonLabel : q.unit}・${q.category}]</div>
+              <div class="text-[#1E3A5F] font-medium leading-snug">${q.q}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleManualQuestion(qId) {
+      playSound('click');
+      const idx = teacherState.selectedQuestionIds.indexOf(qId);
+      if (idx === -1) {
+        teacherState.selectedQuestionIds.push(qId);
+        const orderMap = new Map(QUESTION_BANK.map((q, i) => [q.id, i]));
+        teacherState.selectedQuestionIds.sort((a, b) => orderMap.get(a) - orderMap.get(b));
+      } else {
+        teacherState.selectedQuestionIds.splice(idx, 1);
+      }
+      renderExamPreview();
+    }
+
+    function toggleManualSelectAll() {
+      playSound('click');
+      const pool = getFilteredTeacherPool();
+      const allSelected = pool.every(q => teacherState.selectedQuestionIds.includes(q.id));
+      if (allSelected) {
+        const poolSet = new Set(pool.map(q => q.id));
+        teacherState.selectedQuestionIds = teacherState.selectedQuestionIds.filter(id => !poolSet.has(id));
+      } else {
+        const merged = new Set([...teacherState.selectedQuestionIds, ...pool.map(q => q.id)]);
+        const orderMap = new Map(QUESTION_BANK.map((q, i) => [q.id, i]));
+        teacherState.selectedQuestionIds = Array.from(merged).sort((a, b) => orderMap.get(a) - orderMap.get(b));
+      }
+      renderManualQuestionList();
+      renderExamPreview();
+    }
+
+    function updateExamLayoutUI() {
+      playSound('click');
+      const val = document.querySelector('input[name="exam-layout"]:checked').value;
+      teacherState.layout = val;
+
+      const lblB4 = document.getElementById('lbl-layout-b4');
+      const lblA4 = document.getElementById('lbl-layout-a4');
+      if (val === 'B4') {
+        lblB4.className = 'cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1E3A5F] bg-sky-50/60 text-xs font-black text-[#1E3A5F]';
+        lblA4.className = 'cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700';
+      } else {
+        lblA4.className = 'cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-[#1E3A5F] bg-sky-50/60 text-xs font-black text-[#1E3A5F]';
+        lblB4.className = 'cursor-pointer flex items-center gap-2 p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700';
+      }
+      renderExamPreview();
+    }
+
+    function getSelectedExamQuestions() {
+      return teacherState.selectedQuestionIds
+        .map(id => QUESTION_BANK.find(q => q.id === id))
+        .filter(Boolean);
+    }
+
+    function formatOptionText(optStr) {
+      return optStr.replace(/^([A-D])\.\s*/, '($1) ');
+    }
+
+    function getAnswerLetter(ansIdx) {
+      return ['A', 'B', 'C', 'D'][ansIdx] || 'A';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * 建立標準解答表格 HTML（供預覽、列印與 Word 匯出共用）
+     */
+    function buildAnswerKeyTableHtml(qs, forWord = false) {
+      const cols = 5;
+      const rows = Math.ceil(qs.length / cols);
+      const borderStyle = forWord ? 'border: 1pt solid #000000;' : 'border: 1px solid #000000;';
+      let html = `<table style="width: 100%; border-collapse: collapse; font-family: '標楷體', DFKai-SB, BiauKai, serif; font-size: ${forWord ? '11pt' : '14px'}; margin-bottom: 10px;">`;
+
+      for (let r = 0; r < rows; r++) {
+        html += '<tr>';
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          if (idx < qs.length) {
+            const ansChar = getAnswerLetter(qs[idx].ans);
+            html += `<td style="${borderStyle} padding: 4px 6px; text-align: center; width: 20%;"><strong>${idx + 1}.</strong> (${ansChar})</td>`;
+          } else {
+            html += `<td style="${borderStyle} padding: 4px 6px; width: 20%;">&nbsp;</td>`;
+          }
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+      return html;
+    }
+
+    function renderExamPreview() {
+      const qs = getSelectedExamQuestions();
+      document.getElementById('teacher-selected-count').textContent = qs.length;
+
+      const title = document.getElementById('exam-custom-title').value.trim() || '115學年度第一學期 五年級國語科期末複習評量卷';
+      const answerMode = document.getElementById('exam-answer-mode').value;
+      const isB4 = teacherState.layout === 'B4';
+
+      const sheet = document.getElementById('exam-preview-sheet');
+      sheet.style.maxWidth = isB4 ? '100%' : '760px';
+
+      if (qs.length === 0) {
+        sheet.innerHTML = `
+          <div class="py-24 text-center text-slate-500 space-y-2">
+            <div class="text-5xl">📄</div>
+            <p class="text-lg font-bold">目前尚未選取任何題目</p>
+            <p class="text-sm">請在左側勾選命題範圍並點擊「平均分配重抽」或手動勾選題目。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const perScore = (100 / qs.length);
+      const scoreText = Number.isInteger(perScore) ? `每題 ${perScore} 分` : `每題約 ${perScore.toFixed(1)} 分`;
+
+      const questionsHtml = qs.map((q, idx) => {
+        const optsFormatted = q.options.map(opt => escapeHtml(formatOptionText(opt))).join('　');
+        return `
+          <div class="exam-item-avoid-break mb-4 text-[15px] leading-relaxed">
+            <div class="font-bold">
+              (　　) ${idx + 1}. ${escapeHtml(q.q)}
+            </div>
+            <div class="pl-8 text-[14.5px] mt-0.5">
+              ${optsFormatted}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      let answerSectionHtml = '';
+      if (answerMode !== 'none') {
+        const keyTable = buildAnswerKeyTableHtml(qs, false);
+        const expList = answerMode === 'full' ? `
+          <div class="mt-4 space-y-2 text-sm leading-relaxed">
+            <div class="font-bold underline text-base">【資深老師逐題詳解】</div>
+            ${qs.map((q, idx) => {
+              const island = ISLANDS.find(i => i.id === q.unit);
+              return `
+                <div class="exam-item-avoid-break">
+                  <strong>${idx + 1}. (${getAnswerLetter(q.ans)})</strong>
+                  <span class="text-xs">[${island ? island.lessonLabel : q.unit}・${q.category}]</span>
+                  ${escapeHtml(q.explanation)}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : '';
+
+        answerSectionHtml = `
+          <div class="exam-answer-break mt-8 pt-5 border-t-2 border-dashed border-black">
+            <div class="text-center font-bold text-lg mb-3">
+              ${escapeHtml(title)} —— ${answerMode === 'full' ? '教師詳解卷' : '參考解答表'}
+            </div>
+            ${keyTable}
+            ${expList}
+          </div>
+        `;
+      }
+
+      sheet.innerHTML = `
+        <table style="width: 100%; border-collapse: collapse; border-bottom: 2px solid #000; margin-bottom: 14px;">
+          <tr>
+            <td colspan="2" style="text-align: center; padding-bottom: 8px; font-size: 21px; font-weight: bold; letter-spacing: 1px;">
+              ${escapeHtml(title)}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 4px; font-size: 15px; font-weight: bold; text-align: left;">
+              五年 ＿＿＿ 班 ＿＿＿ 號　姓名：＿＿＿＿＿＿＿＿
+            </td>
+            <td style="padding: 6px 4px; font-size: 15px; font-weight: bold; text-align: right;">
+              得分：＿＿＿＿＿＿
+            </td>
+          </tr>
+        </table>
+
+        <div class="font-bold text-base mb-3">
+          一、綜合選擇題（共 ${qs.length} 題，${scoreText}，滿分 100 分）
+        </div>
+
+        <div class="${isB4 ? 'exam-b4-columns' : ''}">
+          ${questionsHtml}
+        </div>
+
+        ${answerSectionHtml}
+      `;
+    }
+
+    /**
+     * 📄 匯出 Word 檔 (.doc)：嚴格遵循 Word XML 命名空間、B4 橫式雙欄 / A4 直式單欄、標準 HTML <table> 與檔名「五上國語期末複習卷.doc」
+     */
+    function exportExamToWord() {
+      const qs = getSelectedExamQuestions();
+      if (qs.length === 0) {
+        showToast('請先選取至少 1 道題目再匯出 Word 檔！');
+        return;
+      }
+
+      playSound('win');
+      const title = document.getElementById('exam-custom-title').value.trim() || '115學年度第一學期 五年級國語科期末複習評量卷';
+      const answerMode = document.getElementById('exam-answer-mode').value;
+      const isB4 = teacherState.layout === 'B4';
+      const perScore = (100 / qs.length);
+      const scoreText = Number.isInteger(perScore) ? `每題 ${perScore} 分` : `每題約 ${perScore.toFixed(1)} 分`;
+
+      const pageRule = isB4
+        ? `@page Section1 { size: 36.4cm 25.7cm; mso-page-orientation: landscape; margin: 1.5cm 1.5cm; }`
+        : `@page Section1 { size: 21.0cm 29.7cm; mso-page-orientation: portrait; margin: 2.0cm 2.0cm; }`;
+
+      const sectionStyle = isB4
+        ? `page: Section1; font-family: '標楷體', DFKai-SB, BiauKai, serif; column-count: 2; mso-column-count: 2; column-gap: 1.2cm; column-rule: 1pt solid #666;`
+        : `page: Section1; font-family: '標楷體', DFKai-SB, BiauKai, serif;`;
+
+      const questionsBody = qs.map((q, idx) => {
+        const optsFormatted = q.options.map(opt => escapeHtml(formatOptionText(opt))).join('　');
+        return `
+          <p style="font-family: '標楷體', DFKai-SB, BiauKai, serif; font-size: 12pt; line-height: 1.5; margin: 0 0 8pt 0; page-break-inside: avoid;">
+            (　　) ${idx + 1}. ${escapeHtml(q.q)}<br/>
+            　　${optsFormatted}
+          </p>
+        `;
+      }).join('');
+
+      let answerWordSection = '';
+      if (answerMode !== 'none') {
+        const keyTableHtml = buildAnswerKeyTableHtml(qs, true);
+        const expRows = answerMode === 'full'
+          ? qs.map((q, idx) => {
+              const island = ISLANDS.find(i => i.id === q.unit);
+              return `<p style="font-family: '標楷體', DFKai-SB, BiauKai, serif; font-size: 11pt; line-height: 1.45; margin: 0 0 5pt 0; page-break-inside: avoid;">
+                <b>${idx + 1}. (${getAnswerLetter(q.ans)})</b> [${island ? island.lessonLabel : q.unit}・${q.category}] ${escapeHtml(q.explanation)}
+              </p>`;
+            }).join('')
+          : '';
+
+        answerWordSection = `
+          <br clear="all" style="page-break-before: always; mso-break-type: section-break;" />
+          <div style="font-family: '標楷體', DFKai-SB, BiauKai, serif;">
+            <h2 style="text-align: center; font-size: 15pt; margin: 0 0 10pt 0;">
+              ${escapeHtml(title)} —— ${answerMode === 'full' ? '教師詳解卷' : '參考解答表'}
+            </h2>
+            ${keyTableHtml}
+            ${answerMode === 'full' ? `<h3 style="font-size: 12.5pt; margin: 10pt 0 6pt 0;">【資深老師逐題詳解】</h3>${expRows}` : ''}
+          </div>
+        `;
+      }
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${escapeHtml(title)}</title>
+          <style>
+            ${pageRule}
+            body {
+              font-family: '標楷體', DFKai-SB, BiauKai, serif;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="Section1" style="${sectionStyle}">
+            <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5pt solid #000000; margin-bottom: 10pt; font-family: '標楷體', DFKai-SB, BiauKai, serif;">
+              <tr>
+                <td colspan="2" style="text-align: center; font-size: 16pt; font-weight: bold; padding-bottom: 6pt;">
+                  ${escapeHtml(title)}
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12pt; font-weight: bold; text-align: left; padding-bottom: 4pt;">
+                  五年 ＿＿＿ 班 ＿＿＿ 號　姓名：＿＿＿＿＿＿＿＿
+                </td>
+                <td style="font-size: 12pt; font-weight: bold; text-align: right; padding-bottom: 4pt;">
+                  得分：＿＿＿＿＿＿
+                </td>
+              </tr>
+            </table>
+            <p style="font-family: '標楷體', DFKai-SB, BiauKai, serif; font-size: 12.5pt; font-weight: bold; margin: 0 0 8pt 0;">
+              一、綜合選擇題（共 ${qs.length} 題，${scoreText}，滿分 100 分）
+            </p>
+            ${questionsBody}
+            ${answerWordSection}
+          </div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '五上國語期末複習卷.doc';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('📄 已成功匯出「五上國語期末複習卷.doc」！');
+    }
+
+    /**
+     * 🖨️ 一鍵列印／另存 PDF：透過專屬列印暫存區與 printing-exam 樣式完美多頁分頁列印
+     */
+    function printExamSheet() {
+      const qs = getSelectedExamQuestions();
+      if (qs.length === 0) {
+        showToast('請先選取至少 1 道題目再列印喔！');
+        return;
+      }
+
+      const staging = document.getElementById('print-staging-container');
+      const previewClone = document.getElementById('exam-preview-sheet').cloneNode(true);
+      previewClone.style.border = 'none';
+      previewClone.style.boxShadow = 'none';
+      previewClone.style.padding = '6mm';
+      previewClone.style.margin = '0 auto';
+      staging.innerHTML = '';
+      staging.appendChild(previewClone);
+
+      document.body.classList.remove('printing-cert');
+      document.body.classList.add('printing-exam');
+      window.print();
+    }
+
+    // 監聽列印結束事件，自動還原頁面狀態並清空列印暫存區
+    window.onafterprint = function () {
+      document.body.classList.remove('printing-exam', 'printing-cert');
+      const staging = document.getElementById('print-staging-container');
+      if (staging) staging.innerHTML = '';
+    };
+
+    /**
+     * 📋 複製考卷純文字（使用 document.execCommand('copy') 相容 iFrame 環境）
+     */
+    function copyExamPlainText() {
+      const qs = getSelectedExamQuestions();
+      if (qs.length === 0) {
+        showToast('請先選取至少 1 道題目再複製喔！');
+        return;
+      }
+
+      const title = document.getElementById('exam-custom-title').value.trim() || '115學年度第一學期 五年級國語科期末複習評量卷';
+      const answerMode = document.getElementById('exam-answer-mode').value;
+      const perScore = (100 / qs.length);
+      const scoreText = Number.isInteger(perScore) ? `每題 ${perScore} 分` : `每題約 ${perScore.toFixed(1)} 分`;
+
+      let lines = [
+        title,
+        '五年 ___ 班 ___ 號  姓名：__________  得分：________',
+        `一、綜合選擇題（共 ${qs.length} 題，${scoreText}，滿分 100 分）`,
+        ''
+      ];
+
+      qs.forEach((q, idx) => {
+        lines.push(`(   ) ${idx + 1}. ${q.q}`);
+        lines.push(`      ${q.options.map(formatOptionText).join('  ')}`);
+        lines.push('');
+      });
+
+      if (answerMode !== 'none') {
+        lines.push('====================================');
+        lines.push('【參考解答表】');
+        lines.push(qs.map((q, idx) => `${idx + 1}.(${getAnswerLetter(q.ans)})`).join('  '));
+        if (answerMode === 'full') {
+          lines.push('');
+          lines.push('【資深老師逐題詳解】');
+          qs.forEach((q, idx) => {
+            lines.push(`${idx + 1}. (${getAnswerLetter(q.ans)}) ${q.explanation}`);
+          });
+        }
+      }
+
+      const textToCopy = lines.join('\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        playSound('click');
+        showToast('📋 已複製完整考卷純文字至剪貼簿！');
+      } catch (e) {
+        showToast('複製失敗，請改用匯出 Word 檔或列印功能。');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /*************************************************************************
+     * 12. 重置進度與輕量 Toast 提示
+     *************************************************************************/
+    function openResetModal() {
+      playSound('click');
+      document.getElementById('modal-reset').classList.remove('hidden');
+    }
+
+    function confirmResetProgress() {
+      userData = {
+        stars: { L7: 0, L8: 0, L9: 0, L10: 0, L11: 0, L12: 0, RW1: 0, RW2: 0 },
+        cleared: { L7: false, L8: false, L9: false, L10: false, L11: false, L12: false, RW1: false, RW2: false },
+        badges: { L7: false, L8: false, L9: false, L10: false, L11: false, L12: false, RW1: false, RW2: false },
+        coins: 0,
+        wrongIds: []
+      };
+      saveUserData();
+      closeModal('modal-reset');
+      switchMainView('map');
+      showToast('⚓ 探險進度已重置，祝你展開全新的航程！');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    /*************************************************************************
+     * 13. 應用程式初始化
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadUserData();
+      renderDashboard();
+      renderIslands();
+    });
+  </script>
+</body>
+</html>
